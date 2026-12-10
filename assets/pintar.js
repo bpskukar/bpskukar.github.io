@@ -17,7 +17,7 @@
     kelas menyalakan butir "Desa Cantik")
 
    Cara kerja tema: pilihan disimpan di localStorage dengan kunci 'kukar-theme'.
-   Ketiga situs berada di satu domain (bpskukar.github.io), jadi penyimpanan
+   Ketiga situs berada di satu domain (pintar.datakukar.com), jadi penyimpanan
    itu dibaca bersama — ganti tema di satu situs, situs lain ikut. Tab yang
    sedang terbuka ikut berubah lewat peristiwa 'storage'.
    ========================================================================== */

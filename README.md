@@ -1,7 +1,7 @@
 # PINTAR Kukar — beranda pintu
 
 **Pusat Informasi & Layanan Statistik Terpadu** BPS Kabupaten Kutai Kartanegara.
-Repositori ini berisi beranda `https://bpskukar.github.io/` — pintu masuk tunggal ke dua
+Repositori ini berisi beranda `https://pintar.datakukar.com/` — pintu masuk tunggal ke dua
 gerbang yang sudah ada:
 
 | Gerbang | Situs | Repositori |
@@ -11,6 +11,11 @@ gerbang yang sudah ada:
 
 Karena repositori ini bernama persis `bpskukar.github.io`, GitHub Pages menayangkannya di
 akar domain, sehingga kedua situs itu secara alami "berada di bawahnya".
+
+Sejak Desember 2026 domain kustomnya `pintar.datakukar.com` (berkas `CNAME`). Repositori
+proyek lain milik akun `bpskukar` yang tidak punya domain sendiri ikut tayang di bawahnya,
+misalnya `pintar.datakukar.com/katalog-data-bpskukar/`. Alamat lama `bpskukar.github.io`
+otomatis dialihkan oleh GitHub.
 
 ## Isi beranda
 

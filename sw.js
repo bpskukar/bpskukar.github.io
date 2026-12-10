@@ -10,7 +10,7 @@
    • Supabase / Web API: tidak pernah disimpan (data langsung, ada sesi).
    Nomor VERSI diubah tiap terbit agar salinan lama dibersihkan.
    ========================================================================== */
-var VERSI = "pintar-2026-09-28a";
+var VERSI = "pintar-2026-12-10a";
 var LURING = "/luring.html";
 var AWAL = [
   "/", "/index.html", LURING, "/manifest.webmanifest", "/assets/pintar.js", "/assets/fakta.js",
