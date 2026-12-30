@@ -18,9 +18,13 @@
    Setiap terbit: ganti V di bawah DAN ?v=… di <head>/akhir tiap halaman HTML
    dengan angka yang sama. Kalau lupa, pengunjung tetap mendapat berkas baru, hanya
    terlambat satu kali buka.
+
+   Berkas ini diunggah PALING AKHIR, setelah keempat situs tayang. Saat dipasang ia
+   menyimpan berkas semua situs; kalau situs lain masih versi lama, yang tersimpan
+   justru berkas lama. Bila terlanjur, naikkan ULANG: semua simpanan diambil baru.
    ========================================================================== */
-var V = "20261231";
-var VERSI = "pintar-" + V;
+var V = "20261231", ULANG = 2;
+var VERSI = "pintar-" + V + "-" + ULANG;
 var LURING = "/luring.html";
 var HALAMAN = [
   "/", LURING,

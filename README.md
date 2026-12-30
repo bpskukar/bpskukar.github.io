@@ -66,8 +66,9 @@ keempat situs ikut — tidak ada lagi yang perlu disalin.
 - Sesudah mengubah berkas, naikkan `V` di `sw.js` dan `?v=…` di halaman HTML dengan angka
   yang sama supaya pengunjung langsung mendapat yang baru. Kalau lupa, berkas baru tetap
   sampai dengan sendirinya: pengunjung melihat ajakan "Halaman ini punya versi baru".
-- Bila perubahan menyentuh beberapa repositori, terbitkan repositori ini **lebih dulu** dan
-  tunggu sampai tayang; situs lain memakai tema dari sini.
+- Bila perubahan menyentuh beberapa repositori: terbitkan tema di repositori ini **lebih dulu**,
+  lalu situs lain, dan `sw.js` **paling akhir** setelah semuanya tayang. Kalau `sw.js` terbit
+  duluan, ia menyimpan berkas lama dari situs yang belum diperbarui.
 
 ## Lisensi
 
