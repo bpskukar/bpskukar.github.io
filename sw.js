@@ -8,8 +8,8 @@
                              salinan tersimpan yang tampil dan pembaruan menyusul.
    • Berkas isi/angka      : jaringan dulu (maks. 1,5 detik) — data.js, fakta.js, dst.,
                              supaya angka yang tampil selalu yang terbaru.
-     Keduanya memakai salinan langsung bila umurnya belum 1 menit (mis. bolak-balik
-     antarmenu), kecuali pengunjung menekan tombol muat ulang.
+     Salinan dipakai langsung bila masih segar: halaman 10 menit (sama dengan batas
+     bawaan GitHub Pages), isi/angka 1 menit; kecuali pengunjung menekan muat ulang.
    • Berkas kode, gaya, huruf, gambar : salinan dulu, lalu diperiksa di belakang layar
                              (paling sering tiap 10 menit). Bila ada yang lebih baru,
                              halaman diberi tahu lewat pintar.js.
@@ -23,7 +23,7 @@
    menyimpan berkas semua situs; kalau situs lain masih versi lama, yang tersimpan
    justru berkas lama. Bila terlanjur, naikkan ULANG: semua simpanan diambil baru.
    ========================================================================== */
-var V = "20261231", ULANG = 3;
+var V = "20261231b", ULANG = 1;
 var VERSI = "pintar-" + V + "-" + ULANG;
 var LURING = "/luring.html";
 var HALAMAN = [
@@ -52,7 +52,7 @@ var ISI = /\/assets\/(data|fakta|capaian|galeri|terbitan-awal|katalog|config)\.j
 var CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)\//;
 var TETAP = /@\d+\.\d+\.\d+\//;                                    /* CDN bernomor versi lengkap: isinya tidak pernah berubah */
 var JANGAN = /supabase\.co|webapi\.bps\.go\.id|wa\.me|api\.whatsapp\.com/;
-var BATAS_HALAMAN = 700, BATAS_ISI = 1500, SEGAR = 60000, PERIKSA = 600000;   /* milidetik */
+var BATAS_HALAMAN = 700, BATAS_ISI = 1500, SEGAR = 60000, SEGAR_HALAMAN = 600000, PERIKSA = 600000;   /* milidetik */
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSI).then(function (c) {
@@ -101,7 +101,7 @@ function halaman(e) {
   if (/\/index\.html$/.test(u.pathname)) u.pathname = u.pathname.replace(/index\.html$/, "");
   var kunci = u.href;
   return caches.match(kunci).then(function (ada) {
-    if (ada && umur(ada) < SEGAR && !dimuatUlang(e.request)) return ada;
+    if (ada && umur(ada) < SEGAR_HALAMAN && !dimuatUlang(e.request)) return ada;
     var terlambat = false;
     var net = ambil(e.request, kunci).then(function (h) {
       if (terlambat && h.beda) kabari(e.resultingClientId);
