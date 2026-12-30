@@ -23,7 +23,7 @@
    menyimpan berkas semua situs; kalau situs lain masih versi lama, yang tersimpan
    justru berkas lama. Bila terlanjur, naikkan ULANG: semua simpanan diambil baru.
    ========================================================================== */
-var V = "20261231b", ULANG = 1;
+var V = "20261231c", ULANG = 1;
 var VERSI = "pintar-" + V + "-" + ULANG;
 var LURING = "/luring.html";
 var HALAMAN = [
