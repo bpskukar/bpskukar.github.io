@@ -36,11 +36,14 @@ otomatis dialihkan oleh GitHub.
 ## Berkas
 
 ```
-index.html            beranda (gaya di dalam berkas)
-manifest.webmanifest  manifes aplikasi (PWA) — berlaku untuk ketiga situs (scope /)
-sw.js                 service worker: jaringan dulu, salinan bila luring; naikkan VERSI tiap ada berkas berubah
+index.html            beranda
+manifest.webmanifest  manifes aplikasi (PWA) — berlaku untuk keempat situs (scope /)
+sw.js                 service worker: pindah halaman cepat, tetap terbaca luring (aturannya di kepala berkas)
 luring.html           halaman saat tidak ada sambungan
-assets/pintar.js      bilah PINTAR Kukar + tema + tombol Pasang + pendaftaran service worker — IDENTIK dengan dua repositori lain
+assets/pintar.css     TEMA BERSAMA keempat situs: warna, huruf, bilah, hero, tombol, kaki halaman, gerak
+assets/pintar.js      BINGKAI BERSAMA: bilah atas, menu tiap situs, bilah bawah HP, kaki halaman, tema gelap, perpindahan halaman
+assets/beranda.css    gaya khas beranda saja
+assets/huruf/         huruf (Plus Jakarta Sans, Inter, Literata, JetBrains Mono; lisensi OFL)
 assets/ikon/          ikon aplikasi (192, 512, maskable, apple-touch-icon)
 assets/og-pintar.png  gambar pratinjau WhatsApp
 README.md
@@ -51,11 +54,18 @@ Beranda membaca empat berkas dari situs saudara (satu domain, tanpa salinan):
 `/indikator-strategis-bpskukar/assets/data.js` + `…/muat.js`. Bila salah satu belum
 terpasang, beranda tetap tampil; hanya pencarian atau angka sorotannya yang kosong.
 
-## Mengubah bilah PINTAR
+## Mengubah menu dan tampilan bersama
 
-`assets/pintar.js` memuat daftar tautan (`TAUTAN`) dan menu (`MENU`). Setelah diubah,
-salin berkas yang sama ke `assets/pintar.js` di repositori indikator dan katalog supaya
-ketiganya tetap seragam.
+Sejak 31 Desember 2026 `pintar.js` dan `pintar.css` hanya ada **di repositori ini**; situs
+lain memuatnya lewat alamat akar (`/assets/pintar.js`, `/assets/pintar.css`). Ubah di sini,
+keempat situs ikut — tidak ada lagi yang perlu disalin.
+
+- Menu antarsitus: `MENU` di `pintar.js`. Menu di dalam tiap situs: `SUB`. Alamat: `TAUTAN`.
+- Warna tiap situs: `--rupa-*` di `pintar.css` (`pintu` biru tua, `angka` oranye, `layanan`
+  biru, `desa` hijau). Warna netral, huruf, dan ukurannya sama untuk semua.
+- Sesudah mengubah berkas, naikkan `V` di `sw.js` dan `?v=…` di halaman HTML dengan angka
+  yang sama supaya pengunjung langsung mendapat yang baru. Kalau lupa, berkas baru tetap
+  sampai dengan sendirinya: pengunjung melihat ajakan "Halaman ini punya versi baru".
 
 ## Lisensi
 

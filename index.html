@@ -23,254 +23,53 @@
 <meta name="apple-mobile-web-app-title" content="PINTAR Kukar">
 <meta name="mobile-web-app-capable" content="yes">
 
-<!-- PINTAR Kukar: bilah bersama + tema (identik dengan dua situs lainnya) -->
-<script src="assets/pintar.js" data-situs="pintu"></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --navy:#0F3B6E; --biru:#1D5FAD; --biru-2:#2E7BD6; --biru-wash:#E9F1FB;
-  --oranye:#ED7014; --oranye-2:#F5B32B; --oranye-wash:#FFF1DF;
-  --hijau:#2E9E5B; --teal:#1897A6;
-  /* warna merek sebagai teks (mode gelap: versi terang) */
-  --biru-teks:#1D5FAD; --oranye-teks:#B5470A; --hijau-teks:#1E7A44; --teal-teks:#0F7480; --hijau-wash:#E3F5EA; --teal-wash:#E0F4F6;
-  --bg:#F5F8FC; --panel:#FFFFFF; --sunk:#EEF3F9; --line:#E1E8F0; --line-2:#C9D5E3;
-  --ink:#1B2A3F; --ink-2:#4A5A70; --ink-3:#5F6E85;
-  --bayang:0 2px 12px rgba(15,59,110,.08); --bayang-2:0 14px 40px rgba(15,59,110,.16);
-  --r:16px; --r-l:24px;
-  --f-disp:"Plus Jakarta Sans","Inter",system-ui,sans-serif; --f-ui:"Inter","Plus Jakarta Sans",system-ui,sans-serif;
-}
-:root[data-theme="dark"] {
-  --bg:#0E1726; --panel:#172436; --sunk:#1E2D42; --line:#2A3B52; --line-2:#3A4F6B;
-  --ink:#E8EEF6; --ink-2:#C3CEDD; --ink-3:#9AA9BE;
-  --biru:#2F6FC2; --biru-2:#2A66B5; --biru-wash:#1B2E48; --oranye:#FF8C3B; --oranye-wash:#3A2415;
-  --biru-teks:#8FC1F7; --oranye-teks:#FFB37A; --hijau-teks:#7EDCA6; --teal-teks:#6FD3DF; --hijau-wash:#173626; --teal-wash:#12363B;
-  --bayang:0 2px 12px rgba(0,0,0,.35); --bayang-2:0 14px 40px rgba(0,0,0,.5);
-}
-* { box-sizing:border-box; }
-[hidden] { display:none !important; }
-html { scroll-behavior:smooth; scroll-padding-top:calc(var(--pintar-h,0px) + 16px); }
-body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-ui); font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased; }
-a { color:var(--biru-teks); }
-.wrap { max-width:1140px; margin-inline:auto; padding-inline:22px; }
-h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
-
-/* ---------- hero ---------- */
-.hero { position:relative; overflow:hidden; color:#fff;
-  background:radial-gradient(900px 480px at 88% -10%, rgba(240,147,43,.35), transparent 60%),
-             radial-gradient(700px 420px at 4% 110%, rgba(46,123,214,.45), transparent 60%),
-             linear-gradient(120deg,#0B2A50 0%, var(--navy) 55%, #163F78 100%); }
-.hero__in { padding:64px 22px 70px; max-width:1140px; margin-inline:auto; position:relative; }
-.merek { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
-.merek__tanda { width:54px; height:54px; border-radius:24%; display:block; flex-shrink:0; box-shadow:0 10px 30px rgba(0,0,0,.35); }
-.merek__tanda svg { display:block; width:100%; height:100%; }
-.merek b { font-family:var(--f-disp); font-size:1.55rem; font-weight:800; letter-spacing:.06em; display:block; line-height:1.05; }
-.merek span { font-size:13px; color:rgba(255,255,255,.85); display:block; }
-.hero h1 { font-size:clamp(1.9rem,4.6vw,3rem); font-weight:800; line-height:1.12; max-width:18ch; text-wrap:balance; }
-.hero h1 em { font-style:normal; color:#FFC46B; }
-.hero p.lede { max-width:64ch; font-size:16px; color:rgba(255,255,255,.86); margin:16px 0 0; }
-.cari { position:relative; max-width:720px; margin-top:26px; }
-.cari input { width:100%; padding:16px 20px 16px 52px; border:0; border-radius:999px; font:500 15.5px var(--f-ui); color:#1B2A3F; background:#fff;
-  box-shadow:0 14px 40px rgba(0,0,0,.28); }
-.cari input:focus { outline:none; box-shadow:0 14px 40px rgba(0,0,0,.3), 0 0 0 4px rgba(255,255,255,.35); }
-.cari svg { position:absolute; left:20px; top:50%; transform:translateY(-50%); width:19px; height:19px; color:#7A889B; pointer-events:none; }
-.contoh { margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12.5px; color:rgba(255,255,255,.88); }
-.contoh button { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); color:#fff; border-radius:999px; padding:4px 11px; font:500 12px var(--f-ui); cursor:pointer; }
-.contoh button:hover { background:rgba(255,255,255,.26); }
-
-/* hasil pencarian terpadu */
-.hasil { max-width:920px; margin:-34px auto 0; position:relative; z-index:3; padding-inline:22px; }
-.hasil__kotak { background:var(--panel); border:1px solid var(--line); border-radius:var(--r-l); box-shadow:var(--bayang-2); padding:18px 22px 20px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-.hasil__kotak h3 { font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-bottom:8px; }
-.hasil__kotak h3.angka { color:var(--oranye-teks); } .hasil__kotak h3.data { color:var(--biru-teks); }
-.hasil__kaki { grid-column:1/-1; border-top:1px solid var(--line); padding-top:10px; font-size:13px; color:var(--ink-2); display:flex; gap:14px; flex-wrap:wrap; }
-.hasil__istilah { grid-column:1/-1; border-top:1px solid var(--line); padding-top:10px; font-size:13px; color:var(--ink-2); line-height:1.55; }
-.hasil__istilah .istilah__t { font-family:var(--f-disp); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--biru-teks); margin-right:4px; }
-.hasil__istilah a { color:var(--biru-teks); font-weight:600; white-space:nowrap; }
-.angka-i { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px dashed var(--line); text-decoration:none; color:var(--ink); }
-.angka-i:last-child { border-bottom:0; }
-.angka-i b { font-size:13.5px; font-weight:600; }
-.angka-i small { display:block; font-size:11.5px; color:var(--ink-3); font-weight:500; }
-.angka-i span { font-family:var(--f-disp); font-weight:800; font-size:1.15rem; color:var(--oranye-teks); white-space:nowrap; font-variant-numeric:tabular-nums; }
-.angka-i span i { font-style:normal; font-size:.7em; color:var(--ink-3); margin-left:3px; }
-.data-i { display:flex; align-items:flex-start; gap:9px; padding:8px 0; border-bottom:1px dashed var(--line); text-decoration:none; color:var(--ink); font-size:13.5px; }
-.data-i:last-child { border-bottom:0; }
-.data-i small { display:block; font-size:11.5px; color:var(--ink-3); }
-.pill { display:inline-block; font-family:var(--f-disp); font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap; margin-top:2px; }
-.pill.ada{background:#E3F5EA;color:#1A6F3F} .pill.mohon{background:#FFF1DD;color:#7F4B07} .pill.tidak{background:#FDE8E8;color:#9E2A2A}
-.pill.lain{background:#EDF1F5;color:#4E5B6B} .pill.prov{background:#E9F1FB;color:#1D5FAD}
-:root[data-theme="dark"] .pill.ada{background:#173626;color:#7EDCA6} :root[data-theme="dark"] .pill.mohon{background:#3A2A10;color:#F5C270}
-:root[data-theme="dark"] .pill.tidak{background:#3A1C1C;color:#F4A0A0} :root[data-theme="dark"] .pill.lain{background:#25334A;color:#B9C4D3} :root[data-theme="dark"] .pill.prov{background:#1B2E48;color:#8FC1F7}
-.kosong { font-size:13px; color:var(--ink-3); padding:8px 0; }
-
-/* ---------- dua gerbang ---------- */
-.blok { padding:56px 0 0; }
-.blok--akhir { padding-bottom:64px; }
-.pasang { margin-top:56px; background:linear-gradient(120deg,#0B2A50,#0F3B6E 60%,#163F78); color:#fff; border-radius:22px; padding:28px 30px; display:grid; grid-template-columns:auto 1fr auto; gap:22px; align-items:center; }
-.pasang__tanda { width:64px; height:64px; border-radius:24%; box-shadow:0 10px 30px rgba(0,0,0,.35); }
-.pasang__tanda svg { display:block; width:100%; height:100%; }
-.pasang h3 { margin:0 0 4px; font-size:1.2rem; font-weight:800; }
-.pasang p { margin:0; color:rgba(255,255,255,.88); font-size:14px; line-height:1.55; max-width:62ch; }
-.pasang__aksi { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
-.pasang__btn { border:0; background:#fff; color:#0F3B6E; font-weight:800; font-family:var(--f-disp); font-size:14px; padding:11px 18px; border-radius:999px; cursor:pointer; white-space:nowrap; box-shadow:0 8px 20px rgba(0,0,0,.25); }
-.pasang__btn:hover { background:#EAF2FC; }
-.pasang__btn:disabled { opacity:.6; cursor:default; }
-.pasang__cara { font-size:12.5px; color:rgba(255,255,255,.85); text-align:right; max-width:280px; }
-@media (max-width:760px) { .pasang { grid-template-columns:1fr; text-align:left; } .pasang__aksi { align-items:flex-start; } .pasang__cara { text-align:left; } }
-.kicker { font-family:var(--f-disp); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--biru-teks); margin-bottom:8px; }
-.blok h2 { font-size:clamp(1.4rem,3vw,1.9rem); font-weight:800; margin-bottom:8px; }
-.blok > .wrap > p { color:var(--ink-2); max-width:70ch; margin:0 0 22px; }
-.gerbang { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-/* ---------- hari ini: angka hari ini + terbit baru ---------- */
-.hariini { display:grid; grid-template-columns:1.05fr 1fr; gap:18px; }
-.fakta { background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--oranye); border-radius:var(--r); padding:20px 22px 18px; display:flex; flex-direction:column; }
-.fakta__k { font-family:var(--f-disp); font-size:clamp(1.15rem,2.2vw,1.45rem); font-weight:800; line-height:1.3; margin:6px 0 10px; letter-spacing:-.01em; }
-.fakta__n { color:var(--ink-2); font-size:14px; line-height:1.6; margin:0 0 14px; }
-.fakta__m { font-size:12px; color:var(--ink-3); margin-bottom:12px; }
-.fakta__aksi { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; align-items:center; }
-.fakta__aksi a, .fakta__aksi button { font-family:var(--f-disp); font-size:12.5px; font-weight:700; padding:8px 13px; border-radius:999px; border:1px solid var(--line-2); background:var(--panel); color:var(--ink-2); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
-.fakta__aksi a:hover, .fakta__aksi button:hover { border-color:var(--biru); color:var(--biru-teks); }
-.fakta__aksi .utama { background:var(--biru); border-color:var(--biru); color:#fff; }
-.fakta__aksi .utama:hover { background:var(--biru-tua); color:#fff; }
-.fakta__aksi .lain { margin-left:auto; border:0; color:var(--ink-3); padding-inline:4px; }
-.terbit { background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--biru); border-radius:var(--r); padding:20px 22px 16px; display:flex; flex-direction:column; }
-.terbit__d { list-style:none; margin:8px 0 0; padding:0; }
-.terbit__d li { display:grid; grid-template-columns:52px 1fr; gap:10px; padding:9px 0; border-top:1px solid var(--line); align-items:start; }
-.terbit__d li:first-child { border-top:0; padding-top:4px; }
-.terbit__t { font-family:var(--f-mono); font-size:11px; color:var(--ink-3); line-height:1.4; padding-top:2px; }
-.terbit__t b { display:block; font-size:16px; color:var(--ink); font-family:var(--f-disp); line-height:1.1; }
-.terbit__j { font-size:13.5px; line-height:1.45; }
-.terbit__j a { color:var(--ink); text-decoration:none; font-weight:600; }
-.terbit__j a:hover { color:var(--biru-teks); text-decoration:underline; }
-.terbit__j small { display:block; color:var(--ink-3); font-size:12px; margin-top:2px; }
-.terbit__jenis { display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:1px 7px; border-radius:999px; margin-right:6px; vertical-align:1px; background:var(--biru-wash); color:var(--biru-tua); }
-.terbit__jenis.brs { background:var(--oranye-wash); color:var(--oranye-teks); }
-.terbit__jenis.agenda { background:var(--hijau-wash); color:var(--hijau-teks); }
-.terbit__kaki { margin-top:auto; padding-top:10px; font-size:13px; display:flex; gap:14px; flex-wrap:wrap; }
-.terbit__kaki a { color:var(--biru-teks); font-weight:600; text-decoration:none; display:inline-block; padding:4px 0; }
-.terbit__kosong { color:var(--ink-3); font-size:13.5px; padding:10px 0; }
-@media (max-width:900px) { .hariini { grid-template-columns:1fr; } }
-.gerbang a { display:block; text-decoration:none; color:inherit; border-radius:var(--r-l); padding:28px 28px 26px; position:relative; overflow:hidden;
-  border:1px solid var(--line); background:var(--panel); box-shadow:var(--bayang); transition:transform .2s, box-shadow .2s; }
-.gerbang a:hover { transform:translateY(-4px); box-shadow:var(--bayang-2); }
-.gerbang a::before { content:""; position:absolute; inset:0 0 auto 0; height:6px; }
-.gerbang a.angka::before { background:linear-gradient(90deg,var(--oranye),var(--oranye-2)); }
-.gerbang a.data::before  { background:linear-gradient(90deg,var(--navy),var(--biru-2)); }
-.gerbang a.desa::before  { background:linear-gradient(90deg,#0E3D22,var(--hijau)); }
-.gerbang__ikon { width:52px; height:52px; border-radius:14px; display:grid; place-items:center; margin-bottom:16px; }
-.gerbang a.angka .gerbang__ikon { background:var(--oranye-wash); color:var(--oranye-teks); }
-.gerbang a.data  .gerbang__ikon { background:var(--biru-wash); color:var(--biru-teks); }
-.gerbang a.desa  .gerbang__ikon { background:var(--hijau-wash); color:var(--hijau-teks); }
-.gerbang__ikon svg { width:26px; height:26px; }
-.gerbang small { font-family:var(--f-disp); font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-.gerbang a.angka small { color:var(--oranye-teks); } .gerbang a.data small { color:var(--biru-teks); }
-.gerbang a.desa small { color:var(--hijau-teks); }
-.gerbang h3 { font-size:1.35rem; font-weight:800; margin:4px 0 8px; }
-.gerbang p { margin:0 0 14px; color:var(--ink-2); font-size:14px; }
-.gerbang ul { margin:0; padding:0; list-style:none; display:grid; gap:6px; font-size:13.5px; color:var(--ink-2); }
-.gerbang li::before { content:"→ "; opacity:.55; }
-.gerbang .masuk { display:inline-block; margin-top:18px; font-family:var(--f-disp); font-weight:700; font-size:13.5px; }
-.gerbang a.angka .masuk { color:var(--oranye-teks); } .gerbang a.data .masuk { color:var(--biru-teks); }
-.gerbang a.desa .masuk { color:var(--hijau-teks); }
-@media (max-width:1040px){ .gerbang { grid-template-columns:1fr 1fr; } }
-
-.fakta__pekan { display:inline-block; margin-left:10px; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:.02em; background:rgba(240,147,43,.14); color:var(--oranye-teks); vertical-align:middle; }
-/* ---------- angka sorotan ---------- */
-.sorot { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-.sorot a { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px; text-decoration:none; color:inherit; border-top:4px solid var(--oranye); box-shadow:var(--bayang); }
-.sorot a:nth-child(2) { border-top-color:var(--oranye-2); } .sorot a:nth-child(3) { border-top-color:var(--teal); } .sorot a:nth-child(4) { border-top-color:var(--hijau); }
-.sorot .n { font-family:var(--f-disp); font-size:1.9rem; font-weight:800; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
-.sorot .n i { font-style:normal; font-size:.5em; color:var(--ink-3); margin-left:3px; display:inline-block; }
-.sorot .l { font-size:12.5px; color:var(--ink-3); margin-top:6px; line-height:1.35; }
-.sorot__ket { font-size:12.5px; color:var(--ink-3); margin-top:10px; }
-
-/* ---------- layanan cepat ---------- */
-.layanan { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-.layanan a { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:20px 18px 18px; text-decoration:none; color:var(--ink); box-shadow:var(--bayang); display:block; transition:.18s; }
-.layanan a:hover { transform:translateY(-3px); box-shadow:var(--bayang-2); }
-.layanan__ikon { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; margin-bottom:12px; background:var(--biru-wash); color:var(--biru); }
-.layanan__ikon.oranye { background:var(--oranye-wash); color:var(--oranye-teks); }
-.layanan__ikon.hijau { background:var(--hijau-wash); color:var(--hijau-teks); } .layanan__ikon.teal { background:var(--teal-wash); color:var(--teal-teks); }
-
-.layanan__ikon.ungu { background:#EFE9FA; color:#6B4FBB; } .layanan__ikon.merah { background:#FBE7E7; color:#C0392B; }
-:root[data-theme="dark"] .layanan__ikon.ungu { background:#2C2350; } :root[data-theme="dark"] .layanan__ikon.merah { background:#3F1F1F; }
-.layanan { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
-.layanan__ikon svg { width:22px; height:22px; }
-.layanan b { font-family:var(--f-disp); font-weight:700; font-size:15px; display:block; margin-bottom:4px; }
-.layanan span { font-size:13px; color:var(--ink-2); line-height:1.5; display:block; }
-
-/* ---------- alur ---------- */
-.alur { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-.alur > div { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:20px; position:relative; }
-.alur .no { font-family:var(--f-disp); font-size:2rem; font-weight:800; color:var(--line-2); line-height:1; margin-bottom:8px; }
-.alur b { font-family:var(--f-disp); font-size:15px; display:block; margin-bottom:4px; }
-.alur p { margin:0; font-size:13.5px; color:var(--ink-2); }
-
-/* ---------- tentang ---------- */
-.tentang { display:grid; grid-template-columns:1.3fr 1fr; gap:24px; align-items:start; }
-.tentang .kartu { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:20px 22px; font-size:14px; color:var(--ink-2); }
-.tentang .kartu b { color:var(--ink); }
-.tentang dl { margin:0; display:grid; gap:8px; }
-.tentang dt { font-size:11.5px; color:var(--ink-3); font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
-.tentang dd { margin:0 0 4px; }
-.singkatan { margin:14px 0 0; font-family:var(--f-disp); font-size:1.05rem; font-weight:600; color:var(--ink-2); letter-spacing:.01em; }
-.singkatan b { color:var(--oranye-teks); font-weight:800; }
-.singkatan i { font-style:normal; color:var(--ink-3); font-size:12px; font-weight:500; display:block; margin-top:2px; }
-
-/* ---------- kaki ---------- */
-.kaki { margin-top:64px; background:var(--navy); color:rgba(255,255,255,.86); padding:36px 0 40px; font-size:13px; line-height:1.7; }
-:root[data-theme="dark"] .kaki { background:#081A31; }
-.kaki .wrap { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:26px; }
-.kaki h5 { margin:0 0 8px; font-family:var(--f-disp); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:#fff; }
-.kaki ul { list-style:none; margin:0; padding:0; display:grid; gap:5px; }
-.kaki a { color:#fff; text-decoration:none; } .kaki a:hover { text-decoration:underline; }
-.kaki p { margin:0 0 8px; }
-
-@media (max-width:860px) {
-  .hero__in { padding:44px 22px 60px; }
-  .hasil__kotak, .gerbang, .alur, .tentang, .kaki .wrap { grid-template-columns:1fr; }
-  .sorot { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
-  .hasil { margin-top:-26px; }
-}
-@media (max-width:400px) { .sorot .n { font-size:1.55rem; } .sorot a { padding:14px 14px; } }
-@media (prefers-reduced-motion:reduce) { * { transition-duration:.01ms !important; } html { scroll-behavior:auto; } }
-</style>
+<!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain, dipakai keempat situs -->
+<script src="/assets/pintar.js?v=20261231" data-situs="pintu"></script>
+<link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
+<link rel="stylesheet" href="/assets/beranda.css?v=20261231">
 </head>
 <body>
 
-<section class="hero">
+<section class="hero hero--pintu">
   <div class="hero__in">
-    <div class="merek">
-      <span class="merek__tanda" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="pintarG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0932B"/><stop offset="1" stop-color="#2E7BD6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#pintarG)"/><path d="M22 82V46a28 28 0 0 1 56 0v36M40 82V60a10 10 0 0 1 20 0v22M14 82h72" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <div><b>PINTAR Kukar</b><span>Pusat Informasi &amp; Layanan Statistik Terpadu · BPS Kabupaten Kutai Kartanegara</span></div>
-    </div>
-    <h1>Satu pintu untuk <em>angka</em> dan <em>layanan</em> statistik Kutai Kartanegara</h1>
-    <p class="lede">Lihat indikator strategis, cari ragam data yang tersedia, minta data, atau konsultasi langsung dengan pegawai BPS lewat Zoom — dari satu tempat, dengan satu tampilan.</p>
-    <div class="cari">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input type="search" id="q" placeholder="Cari angka atau data — misal: IPM, kemiskinan, penduduk per kecamatan" aria-label="Cari angka atau data" autocomplete="off">
-    </div>
-    <div class="contoh">Coba:
-      <button type="button" data-q="IPM">IPM</button>
-      <button type="button" data-q="penduduk miskin">penduduk miskin</button>
-      <button type="button" data-q="PDRB">PDRB</button>
-      <button type="button" data-q="pengangguran">pengangguran</button>
-      <button type="button" data-q="data per desa">data per desa</button>
+    <div class="hero__grid">
+      <div class="hero__teks">
+        <p class="kicker">Pusat Informasi &amp; Layanan Statistik Terpadu · BPS Kabupaten Kutai Kartanegara</p>
+        <h1>Satu pintu untuk <em>angka</em> dan <em>layanan</em> statistik Kutai Kartanegara</h1>
+        <p class="lede">Lihat indikator strategis, cari ragam data yang tersedia, minta data, atau konsultasi langsung dengan pegawai BPS lewat Zoom — dari satu tempat, dengan satu tampilan.</p>
+        <div class="pcari">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input type="search" id="q" placeholder="Cari angka atau data — misal: IPM, penduduk miskin" aria-label="Cari angka atau data" autocomplete="off">
+        </div>
+        <div class="pcontoh">Coba:
+          <button type="button" data-q="IPM">IPM</button>
+          <button type="button" data-q="penduduk miskin">penduduk miskin</button>
+          <button type="button" data-q="PDRB">PDRB</button>
+          <button type="button" data-q="pengangguran">pengangguran</button>
+          <button type="button" data-q="data per desa">data per desa</button>
+        </div>
+      </div>
+
+      <!-- tiga pintu: jalan tercepat ke tiap situs. data-s dipakai pintar.js untuk gerak perpindahan -->
+      <nav class="pintu" aria-label="Masuk ke situs">
+        <a href="/indikator-strategis-bpskukar/" data-s="indikator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></svg><b>Indikator Strategis</b><small>Lihat angka Kukar</small></a>
+        <a href="/katalog-data-bpskukar/" data-s="katalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><b>Katalog &amp; Layanan</b><small>Cari dan minta data</small></a>
+        <a href="/desa-cantik-bpskukar/" data-s="descan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg><b>Desa Cantik</b><small>Belajar statistik desa</small></a>
+      </nav>
+
+      <div class="hasil" id="hasil" hidden>
+        <div class="hasil__kotak">
+          <div><h3 class="angka">Angka</h3><div id="hasilAngka"></div></div>
+          <div><h3 class="data">Ragam data</h3><div id="hasilData"></div></div>
+          <div class="hasil__istilah" id="hasilIstilah" hidden></div>
+          <div class="hasil__kaki" id="hasilKaki"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-
-<div class="hasil" id="hasil" hidden>
-  <div class="hasil__kotak">
-    <div><h3 class="angka">Angka</h3><div id="hasilAngka"></div></div>
-    <div><h3 class="data">Ragam data</h3><div id="hasilData"></div></div>
-    <div class="hasil__istilah" id="hasilIstilah" hidden></div>
-    <div class="hasil__kaki" id="hasilKaki"></div>
-  </div>
-</div>
 
 <section class="blok" id="hariini">
   <div class="wrap">
@@ -279,28 +78,26 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
     <p>Satu angka yang berganti tiap hari kerja, dan terbitan terbaru — supaya ada alasan mampir walau tidak sedang mencari data.</p>
     <div class="hariini">
       <div class="fakta" id="fakta"><div class="fakta__m">Memuat angka…</div></div>
-      <div class="terbit" id="terbit"><div class="kicker" style="color:var(--biru)">Terbit baru</div><div class="terbit__kosong">Memuat…</div></div>
+      <div class="terbit" id="terbit"><div class="kicker" style="color:var(--layanan-teks)">Terbit baru</div><div class="terbit__kosong">Memuat…</div></div>
     </div>
   </div>
 </section>
 
 <section class="blok" id="gerbang">
   <div class="wrap">
-    <div class="kicker">Tiga gerbang, satu keluarga</div>
+    <div class="kicker">Isi PINTAR Kukar</div>
     <h2>Mau melihat angka, meminta data, atau belajar mengelolanya?</h2>
     <p>Ketiganya tersambung: setiap indikator punya jalan langsung ke katalog dan layanan PST, asisten PST bisa menjawab angka-angka kunci, dan kelas Desa Cantik mengajarkan cara membaca serta mengelolanya sendiri.</p>
     <div class="gerbang">
       <a class="angka" href="/indikator-strategis-bpskukar/" data-pintar="indikator">
         <div class="gerbang__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></svg></div>
-        <small>Gerbang angka</small>
         <h3>Indikator Strategis Kukar</h3>
         <p>Dashboard interaktif dari Booklet Indikator Strategis BPS: penduduk, ketenagakerjaan, PDRB, IPM, kemiskinan, dan pemerataan.</p>
-        <ul><li>Grafik tren 2021–2025 dan kartogram Kalimantan Timur</li><li>Bandingkan periode triwulan</li><li>Tombol “Minta data lengkap” di tiap indikator</li></ul>
+        <ul><li>Grafik tren 2021–2025 dan kartogram Kalimantan Timur</li><li>Bandingkan periode triwulan</li><li>Tombol “Minta data” di tiap indikator</li></ul>
         <span class="masuk">Lihat angka →</span>
       </a>
       <a class="data" href="/katalog-data-bpskukar/" data-pintar="katalog">
         <div class="gerbang__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <small>Gerbang layanan</small>
         <h3>Katalog Data &amp; Layanan PST</h3>
         <p>Cek dulu apa yang tersedia sampai level mana, unduh yang sudah terbit, atau ajukan permintaan dan konsultasi ke Pelayanan Statistik Terpadu.</p>
         <ul><li>Katalog ragam data dengan tautan langsung ke publikasi</li><li>Konsultasi daring via Zoom, jadwal paling cepat besok</li><li>Kode tiket untuk memantau permintaan</li></ul>
@@ -308,7 +105,6 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
       </a>
       <a class="desa" href="/desa-cantik-bpskukar/" data-pintar="descan">
         <div class="gerbang__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg></div>
-        <small>Gerbang belajar</small>
         <h3>Desa Cantik &amp; Kelas Statistik Desa</h3>
         <p>Pembinaan Desa Cinta Statistik di Kutai Kartanegara: capaian desa binaan, proses pembinaannya, dan kelas belajar mandiri yang terbuka untuk siapa saja.</p>
         <ul><li>Capaian 2022–2026 dan tiga kali terbaik se-Kaltim</li><li>15 modul belajar, 106 soal latihan, tanpa pendaftaran</li><li>Dari membaca angka sampai DTSEN dan FASIH</li></ul>
@@ -320,7 +116,7 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
 
 <section class="blok" id="sorotan">
   <div class="wrap">
-    <div class="kicker" style="color:var(--oranye-teks)">Angka sorotan</div>
+    <div class="kicker" style="color:var(--angka-teks)">Angka sorotan</div>
     <h2>Kutai Kartanegara dalam empat angka</h2>
     <p>Diambil dari isi terbit Indikator Strategis — yang sama dengan yang dikelola pegawai PST.</p>
     <div class="sorot" id="sorot"></div>
@@ -339,23 +135,23 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
         <b>Konsultasi daring</b><span>Isi kebutuhan, pilih jadwal (paling cepat besok), dapat narasumber yang tepat dan tautan Zoom.</span>
       </a>
       <a href="/katalog-data-bpskukar/sahabat.html" data-pintar="sahabat">
-        <div class="layanan__ikon oranye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
+        <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
         <b>Cek status permintaan</b><span>Masukkan kode tiket PST atau KON dan empat digit terakhir nomor HP Anda.</span>
       </a>
       <a href="/katalog-data-bpskukar/?tanya=data%20apa%20saja%20yang%20tersedia" data-tanya="">
-        <div class="layanan__ikon hijau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.2A8 8 0 1 1 21 12z"/></svg></div>
+        <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.2A8 8 0 1 1 21 12z"/></svg></div>
         <b>Tanya asisten PST</b><span>Jawaban cepat dari katalog, jawaban baku, dan angka indikator — apakah data ada, cara memintanya, jam layanan.</span>
       </a>
       <a href="/katalog-data-bpskukar/glosarium.html">
-        <div class="layanan__ikon ungu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></div>
+        <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></div>
         <b>Glosarium &amp; cara membaca angka</b><span>Arti IPM, TPT, PDRB, garis kemiskinan — cara menghitung, cara membaca, dan salah kaprah yang sering terjadi.</span>
       </a>
       <a href="/indikator-strategis-bpskukar/#bandingkan">
-        <div class="layanan__ikon merah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="10" width="3" height="10"/><rect x="10.5" y="4" width="3" height="16"/><rect x="16" y="13" width="3" height="7"/></svg></div>
+        <div class="layanan__ikon oranye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="10" width="3" height="10"/><rect x="10.5" y="4" width="3" height="16"/><rect x="16" y="13" width="3" height="7"/></svg></div>
         <b>Bandingkan kab/kota se-Kaltim</b><span>Peringkat Kukar di antara 10 kabupaten/kota: IPM, kemiskinan, pengangguran, pertumbuhan ekonomi, penduduk.</span>
       </a>
       <a href="/katalog-data-bpskukar/admin.html" data-pintar="pegawai">
-        <div class="layanan__ikon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <b>Ruang pegawai</b><span>Untuk petugas PST: buku tamu, tiket, papan tanya, konsultasi, dan penyuntingan isi indikator.</span>
       </a>
     </div>
@@ -366,10 +162,10 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
   <div class="wrap">
     <div class="kicker">Dari angka ke layanan</div>
     <h2>Tiga langkah, satu klik di antaranya</h2>
-    <p>Inilah yang menyatukan kedua gerbang: angka bukan ujung perjalanan, melainkan pintu masuk ke layanan.</p>
+    <p>Angka bukan ujung perjalanan, melainkan jalan masuk ke layanan.</p>
     <div class="alur">
       <div><div class="no">1</div><b>Lihat</b><p>Temukan angka kuncinya di Indikator Strategis — misalnya persentase penduduk miskin 2025.</p></div>
-      <div><div class="no">2</div><b>Minta</b><p>Tekan “Minta data lengkap” — Katalog Data terbuka dengan pencarian terisi: tersedia sampai level mana, unduh atau ajukan.</p></div>
+      <div><div class="no">2</div><b>Minta</b><p>Tekan “Minta data” — Katalog Data terbuka dengan pencarian terisi: tersedia sampai level mana, unduh atau ajukan.</p></div>
       <div><div class="no">3</div><b>Konsultasi</b><p>Masih perlu penjelasan? Ajukan konsultasi daring; petugas menyiapkan narasumber sesuai topik dan Anda dapat tautan Zoom.</p></div>
     </div>
   </div>
@@ -396,7 +192,7 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
     <div class="tentang">
       <div class="kartu">
         <b>PINTAR Kukar</b> adalah payung layanan digital Pelayanan Statistik Terpadu (PST) BPS Kabupaten Kutai Kartanegara:
-        dua situs yang saling tersambung dan satu ruang kerja pegawai di belakangnya. Angka yang tampil di dashboard,
+        tiga situs yang saling tersambung dan satu ruang kerja pegawai di belakangnya. Angka yang tampil di dashboard,
         katalog yang dicari sahabat data, jawaban asisten, dan tiket layanan dikelola dari satu tempat oleh petugas PST.
         <p class="singkatan"><b>P</b>usat <b>In</b>formasi dan Layanan S<b>ta</b>tistik Te<b>r</b>padu<i>PINTAR — cerdas dengan data</i></p>
         <p style="margin:14px 0 0;font-size:13px;color:var(--ink-3)">Alat bantu layanan; untuk keperluan resmi gunakan publikasi asli di <a href="https://kukarkab.bps.go.id" target="_blank" rel="noopener">kukarkab.bps.go.id</a>.</p>
@@ -413,49 +209,21 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
   </div>
 </section>
 
-<footer class="kaki">
-  <div class="wrap">
-    <div>
-      <h5>PINTAR Kukar</h5>
-      <p>Pusat Informasi &amp; Layanan Statistik Terpadu — BPS Kabupaten Kutai Kartanegara. Satu pintu untuk angka dan layanan statistik.</p>
-      <p>&copy; <span id="tahun">2026</span> BPS Kabupaten Kutai Kartanegara · Data mencerdaskan bangsa</p>
-    </div>
-    <div>
-      <h5>Gerbang</h5>
-      <ul>
-        <li><a href="/indikator-strategis-bpskukar/" data-pintar="indikator">Indikator Strategis</a></li>
-        <li><a href="/katalog-data-bpskukar/" data-pintar="katalog">Katalog Data &amp; PST</a></li>
-        <li><a href="/desa-cantik-bpskukar/" data-pintar="descan">Desa Cantik</a></li>
-        <li><a href="/katalog-data-bpskukar/konsultasi.html" data-pintar="konsultasi">Konsultasi daring</a></li>
-        <li><a href="/katalog-data-bpskukar/sahabat.html" data-pintar="sahabat">Cek tiket</a></li>
-        <li><a href="/katalog-data-bpskukar/admin.html" data-pintar="pegawai">Ruang pegawai</a></li>
-      </ul>
-    </div>
-    <div>
-      <h5>Resmi</h5>
-      <ul>
-        <li><a href="https://kukarkab.bps.go.id" target="_blank" rel="noopener">BPS Kabupaten Kutai Kartanegara</a></li>
-        <li><a href="https://pst.bps.go.id" target="_blank" rel="noopener">PST daring BPS</a></li>
-        <li><a href="https://kaltim.bps.go.id" target="_blank" rel="noopener">BPS Provinsi Kalimantan Timur</a></li>
-        <li><a href="https://www.bps.go.id" target="_blank" rel="noopener">Badan Pusat Statistik</a></li>
-      </ul>
-    </div>
-  </div>
-</footer>
+<footer class="kaki"></footer>
 
 <!-- Satu sumber kunci & data: dibaca dari dua situs saudara (satu domain). Bila salah satu
      belum terpasang, beranda tetap tampil; hanya pencarian/angka sorotannya yang kosong. -->
-<script src="/katalog-data-bpskukar/assets/config.js"></script>
-<script src="/katalog-data-bpskukar/assets/katalog.js"></script>
-<script src="/katalog-data-bpskukar/assets/cari.js"></script>
-<script src="/katalog-data-bpskukar/assets/glosarium.js"></script>
-<script src="/katalog-data-bpskukar/assets/terbitan-awal.js"></script>
-<script src="/indikator-strategis-bpskukar/assets/data.js"></script>
-<script src="/indikator-strategis-bpskukar/assets/muat.js"></script>
-<script src="/indikator-strategis-bpskukar/assets/kartu.js"></script>
-<script src="/desa-cantik-bpskukar/assets/capaian.js"></script>
-<script src="assets/fakta.js"></script>
-<script src="/katalog-data-bpskukar/assets/asisten.js" defer></script>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231"></script>
+<script src="/katalog-data-bpskukar/assets/katalog.js?v=20261231"></script>
+<script src="/katalog-data-bpskukar/assets/cari.js?v=20261231"></script>
+<script src="/katalog-data-bpskukar/assets/glosarium.js?v=20261231"></script>
+<script src="/katalog-data-bpskukar/assets/terbitan-awal.js?v=20261231"></script>
+<script src="/indikator-strategis-bpskukar/assets/data.js?v=20261231"></script>
+<script src="/indikator-strategis-bpskukar/assets/muat.js?v=20261231"></script>
+<script src="/indikator-strategis-bpskukar/assets/kartu.js?v=20261231"></script>
+<script src="/desa-cantik-bpskukar/assets/capaian.js?v=20261231"></script>
+<script src="/assets/fakta.js?v=20261231"></script>
+<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231" defer></script>
 <script>
 (function () {
   "use strict";
@@ -465,7 +233,6 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
   var K = window.KONFIG || {}, KAT = window.KATALOG, CARI = window.CARI;
   var IND = null, LABEL = KAT ? KAT.LABEL : {};
 
-  document.getElementById("tahun").textContent = new Date().getFullYear();
   if (K.ALAMAT) document.getElementById("kAlamat").textContent = K.ALAMAT;
   if (K.JAM_LAYANAN) document.getElementById("kJam").textContent = K.JAM_LAYANAN;
   if (K.TELEPON) document.getElementById("kTelepon").textContent = K.TELEPON;
@@ -487,9 +254,19 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
               cache: "Server sedang tidak terjangkau; menampilkan salinan terakhir.", demo: "Mode demo: isi dari simpanan peramban.", awal: "Isi dari berkas awal situs indikator." }[info.sumber] || "";
     ket.textContent = s + " · Sumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara.";
   }
-  var siapInd = window.INDIKATOR ? window.INDIKATOR.muat().then(function (r) { IND = r.data; gambarSorot(r); return IND; }).catch(function () { gambarSorot({}); })
-                                 : Promise.resolve(null);
-  if (!window.INDIKATOR) gambarSorot({});
+  /* Gambar dulu dari isi yang sudah ada di perangkat (seketika), lalu cocokkan dengan server.
+     siapInd = isi pertama yang bisa dipakai; indBaru = isi server, hanya bila berbeda. */
+  var siapInd, indBaru = Promise.resolve(null);
+  if (!window.INDIKATOR) { gambarSorot({}); siapInd = Promise.resolve(null); }
+  else {
+    var dulu = window.INDIKATOR.segera ? window.INDIKATOR.segera() : null;
+    if (dulu && dulu.data) { IND = dulu.data; gambarSorot(dulu); }
+    indBaru = window.INDIKATOR.muat().then(function (r) {
+      var beda = !IND || JSON.stringify(r.data) !== JSON.stringify(IND);
+      IND = r.data; gambarSorot(r); return beda ? IND : null;
+    }).catch(function () { if (!IND) gambarSorot({}); return null; });
+    siapInd = IND ? Promise.resolve(IND) : indBaru;
+  }
 
   /* ---- angka hari ini: satu fakta per hari kerja (Senin–Jumat); Sabtu–Minggu memakai fakta Jumat.
           Kumpulan & jadwalnya di assets/fakta.js — tambah fakta di sana. ---- */
@@ -507,7 +284,7 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
     var tautanUtama = (f.a && f.a[0] ? f.a[0].h : "/"), tautanPenuh = /^https?:/.test(tautanUtama) ? tautanUtama : location.origin + tautanUtama;
     var catatan = f.c || (it && it.note ? String(it.note).replace(/\*\*/g, "") : "");
     w.innerHTML =
-      '<div class="kicker" style="color:var(--oranye-teks)">Angka hari ini · ' + esc(tgl) +
+      '<div class="kicker" style="color:var(--angka-teks)">Angka hari ini · ' + esc(tgl) +
         (JADWAL && JADWAL.akhirPekan ? '<span class="fakta__pekan">Angka berikutnya terbit Senin</span>' : "") + "</div>" +
       '<p class="fakta__k">' + esc(f.k) + "</p>" +
       (catatan ? '<p class="fakta__n">' + esc(catatan) + "</p>" : "") +
@@ -530,13 +307,15 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
     var bl = document.getElementById("faktaLain");
     if (bl) bl.onclick = function () { faktaIdx = faktaIdx + 1; gambarFakta(); };
   }
-  siapInd.then(function () {
+  function siapkanFakta() {
     var FH = window.FAKTA_HARIAN;
     FAKTA = FH ? FH.bangun({ T: T, KATALOG: KAT, KONFIG: K, GLOSARIUM: window.GLOSARIUM, DESCAN: window.DESCAN, IND: IND }) : [];
     JADWAL = FH ? FH.jadwal() : null;
     faktaIdx = JADWAL ? JADWAL.idx : 0;
     gambarFakta();
-  });
+  }
+  siapInd.then(siapkanFakta);
+  indBaru.then(function (d) { if (d) siapkanFakta(); });
 
   /* ---- terbit baru & agenda rilis ---- */
   var JENIS_T = { brs: "BRS", publikasi: "Publikasi", infografis: "Infografis", tabel: "Tabel", berita: "Berita", agenda: "Agenda" };
@@ -574,14 +353,19 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
     var agenda = d.filter(function (t) { return t.jenis === "agenda" && String(t.tanggal) >= hari; }).sort(function (a, b) { return String(a.tanggal).localeCompare(String(b.tanggal)); }).slice(0, 4);
     var adaApi = d.some(function (t) { return t.sumber === "api"; });
     w.innerHTML =
-      '<div class="kicker" style="color:var(--biru-teks)">Terbit baru dari BPS Kukar</div>' +
+      '<div class="kicker" style="color:var(--layanan-teks)">Terbit baru dari BPS Kukar</div>' +
       (baru.length ? '<ul class="terbit__d">' + baru.map(butirTerbit).join("") + "</ul>" : '<div class="terbit__kosong">Belum ada terbitan yang tercatat. Lihat langsung di situs BPS Kukar.</div>') +
-      (agenda.length ? '<div class="kicker" style="color:var(--hijau-teks);margin-top:14px">Agenda rilis mendatang</div><ul class="terbit__d">' + agenda.map(butirTerbit).join("") + "</ul>" : "") +
+      (agenda.length ? '<div class="kicker" style="color:var(--desa-teks);margin-top:16px">Agenda rilis mendatang</div><ul class="terbit__d">' + agenda.map(butirTerbit).join("") + "</ul>" : "") +
       '<div class="terbit__kaki"><a href="https://kukarkab.bps.go.id/id/publication" target="_blank" rel="noopener">Semua publikasi →</a>' +
       '<a href="https://kukarkab.bps.go.id/id/pressrelease" target="_blank" rel="noopener">Berita resmi statistik →</a>' +
       '<span style="color:var(--ink-3);margin-left:auto">' + (adaApi ? "Diperbarui otomatis tiap malam dari Web API BPS" : r.sumber === "server" ? "Dikelola pegawai PST" : r.sumber === "cache" ? "Salinan terakhir" : r.sumber === "demo" ? "Mode demo" : "Daftar awal") + "</span></div>";
   }
-  muatTerbitan().then(gambarTerbit);
+  /* daftar terakhir tampil seketika; diganti bila server membawa yang baru */
+  (function () {
+    var c = null; try { c = JSON.parse(localStorage.getItem("pintar.terbitan.cache") || "null"); } catch (e) { /* abaikan */ }
+    if (c && c.d && K.SUPABASE_URL) gambarTerbit({ data: c.d, sumber: "server" });
+    muatTerbitan().then(function (r) { if (!(c && c.d && JSON.stringify(c.d) === JSON.stringify(r.data))) gambarTerbit(r); });
+  })();
 
   /* ---- pencarian terpadu: angka + ragam data ---- */
   var SINONIM = { penduduk: ["jumlah penduduk", "populasi"], lpp: ["pertumbuhan penduduk"], tpak: ["angkatan kerja"], tpt: ["pengangguran"],
@@ -644,7 +428,7 @@ h1,h2,h3 { font-family:var(--f-disp); letter-spacing:-.02em; margin:0; }
   var q = document.getElementById("q"), jeda;
   q.addEventListener("input", function () { clearTimeout(jeda); jeda = setTimeout(function () { siapInd.then(function () { cari(q.value); }); }, 160); });
   q.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); siapInd.then(function () { cari(q.value); }); } });
-  Array.prototype.forEach.call(document.querySelectorAll(".contoh button"), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll(".pcontoh button"), function (b) {
     b.onclick = function () { q.value = b.dataset.q; siapInd.then(function () { cari(b.dataset.q); }); };
   });
   /* ---- pasang sebagai aplikasi ---- */
