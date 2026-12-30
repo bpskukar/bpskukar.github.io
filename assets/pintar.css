@@ -43,7 +43,7 @@
   /* bingkai PINTAR: bilah atas, menu halaman, kepala halaman, kaki halaman */
   /* warna grafik: dua sampai tiga seri, lalu lima tingkat biru untuk kelompok berurutan */
   --seri-1:#1D5FAD; --seri-2:#E0690F; --seri-3:#0A9186; --urut-1:#0F3B6E; --urut-2:#1D5FAD; --urut-3:#3F7FCB; --urut-4:#639BDC; --urut-5:#8BB6E8;
-  --bingkai:#0F3B6E; --bingkai-garis:rgba(255,255,255,.14); --bingkai-isi:rgba(255,255,255,.12); --bingkai-teks:rgba(255,255,255,.84);
+  --bingkai:#0F3B6E; --bingkai-garis:rgba(255,255,255,.14); --bingkai-isi:rgba(255,255,255,.12); --bingkai-teks:rgba(255,255,255,.84); --bingkai-2:#1B5295; --bingkai-3:#0B2F5C;
 
   /* status (ketersediaan data, tiket, pesan) */
   --s-ada:#1A6F3F;   --s-ada-bg:#E3F5EA;
@@ -88,7 +88,7 @@
   --bg:#0E1726; --panel:#172436; --sunk:#1D2C41; --line:#2A3B52; --line-2:#3B506C;
   --ink:#E8EEF6; --ink-2:#C3CEDD; --ink-3:#9AA9BE;
   --seri-1:#4E8FDD; --seri-2:#E57A28; --seri-3:#1FA99A; --urut-1:#3E6FA8; --urut-2:#5588C6; --urut-3:#70A3DE; --urut-4:#92BEED; --urut-5:#BBD8F6;
-  --bingkai:#0A1C35;
+  --bingkai:#0A1C35; --bingkai-2:#14365F; --bingkai-3:#081629;
   --s-ada:#7EDCA6; --s-ada-bg:#173626; --s-mohon:#F5C270; --s-mohon-bg:#3A2A10;
   --s-tidak:#F4A0A0; --s-tidak-bg:#3A1C1C; --s-lain:#B9C4D3; --s-lain-bg:#25334A;
   --s-prov:#8FC1F7; --s-prov-bg:#1B2E48;
@@ -193,8 +193,11 @@ h1, h2, h3, h4 { font-family:var(--f-disp); letter-spacing:-.018em; line-height:
 /* ----------------------------------------- 6 kepala halaman & papan angka */
 /* Lanjutan bilah atas: warna sama, tanpa garis pemisah, jadi pindah menu tidak
    berganti pita warna. Yang berubah hanya tulisannya. */
-.hero { position:relative; color:#fff; background:var(--bingkai); }
-.hero__in { width:100%; max-width:calc(var(--lebar) + 2 * var(--tepi)); margin-inline:auto; padding:38px var(--tepi) 42px; }
+.hero { position:relative; color:#fff; background:linear-gradient(180deg, var(--bingkai), transparent 170px), radial-gradient(720px 400px at 82% 58%, var(--bingkai-2), transparent 74%), linear-gradient(180deg, var(--bingkai), var(--bingkai-3)); }
+/* halaman turunan: garis peta Kutai Kartanegara samar di kanan */
+.hero:not(.hero--tumpu) { overflow:hidden; }
+.hero:not(.hero--tumpu)::after { content:""; position:absolute; top:-236px; right:max(-40px, calc((100% - var(--lebar)) / 2 - 20px)); width:460px; height:512px; background:url(/assets/peta-garis.svg) center/contain no-repeat; opacity:.26; pointer-events:none; -webkit-mask:linear-gradient(180deg, transparent 45%, #000 66%); mask:linear-gradient(180deg, transparent 45%, #000 66%); }
+.hero__in { position:relative; z-index:1; width:100%; max-width:calc(var(--lebar) + 2 * var(--tepi)); margin-inline:auto; padding:38px var(--tepi) 42px; }
 .hero__baris { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px 48px; align-items:end; }
 .hero h1, .hero .head h1 { color:#fff; font-size:clamp(1.65rem,2.7vw,2.15rem); font-weight:800; line-height:1.16; letter-spacing:-.026em; margin:0; max-width:36ch; text-wrap:balance; }
 .hero h1 em, .hero h1 b { font-style:normal; font-weight:800; color:inherit; }
@@ -203,6 +206,14 @@ h1, h2, h3, h4 { font-family:var(--f-disp); letter-spacing:-.018em; line-height:
 .hero .kicker { color:var(--bingkai-teks); margin:0 0 10px; font-weight:600; }
 .hero__aksi { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
 .hero__baris > .hero__aksi { margin-top:0; }
+
+/* kepala halaman dengan gambar di kanan (peta, posisi, atau isi katalog) */
+.hero__dua { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,430px); gap:28px 60px; align-items:center; }
+.hero__gambar { min-width:0; }
+.hero__ket { font-size:13px; line-height:1.5; color:var(--bingkai-teks); margin:0; }
+.hero__ket b { color:#fff; font-weight:600; } .hero__ket a { color:#fff; text-underline-offset:3px; }
+.peta { display:block; width:100%; height:auto; overflow:visible; }
+.peta path { fill:rgba(255,255,255,.1); stroke:rgba(255,255,255,.42); stroke-width:1.2; stroke-linejoin:round; vector-effect:non-scaling-stroke; transition:fill .15s; }
 
 /* papan angka: satu panel, dibagi garis tipis, separuhnya bertumpu di kepala halaman */
 .hero--tumpu .hero__in { padding-bottom:calc(var(--tumpu) + 30px); }
@@ -220,13 +231,27 @@ button.papan__i[aria-pressed="true"] { background:var(--rupa-wash); }
 .papan__n small { font-size:.5em; font-weight:700; letter-spacing:0; color:var(--ink-3); margin-left:4px; }
 .papan__n--teks { font-size:1.3rem; line-height:1.25; letter-spacing:-.02em; }
 .papan__k { margin-top:auto; font-size:13px; line-height:1.45; color:var(--ink-3); }
+.papan__nm { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
+
+/* grafik mini di samping angka (assets/gambar.js): garis = tren, batang = urutan antarkabupaten */
+.mini { flex:none; margin:0; width:78px; text-align:right; }
+.mini figcaption { font:500 11.5px/1.3 var(--f-ui); color:var(--ink-3); margin-top:3px; white-space:nowrap; }
+.mini-grafik { display:block; width:100%; height:auto; overflow:visible; }
+.mini-grafik__garis { fill:none; stroke:var(--seri-1); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.mini-grafik__isi { fill:var(--seri-1); opacity:.13; } .mini-grafik__titik { fill:var(--seri-2); stroke:var(--panel); stroke-width:1.6; }
+.mini-grafik__batang { fill:var(--line-2); } .mini-grafik__batang.is-kukar { fill:var(--seri-2); }
+.papan .mini { width:62px; }
+@media (max-width:1140px) { .papan__nm { flex-direction:column-reverse; align-items:flex-start; gap:7px; } .papan .mini { text-align:left; } }
+
 @media (max-width:980px) {
+  .hero__dua { grid-template-columns:minmax(0,1fr); }
   .hero__baris { grid-template-columns:minmax(0,1fr); gap:22px; }
   .papan { grid-template-columns:repeat(2,minmax(0,1fr)); } .papan--5 > :first-child { grid-column:1/-1; }
 }
 @media (max-width:860px) {
   :root { --tumpu:46px; }
   .hero__in { padding-block:26px 30px; } .hero p.lede, .hero .head p { font-size:15px; }
+  .hero:not(.hero--tumpu)::after { opacity:.14; right:-150px; }
   .papan__i { min-height:112px; padding:15px 16px 14px; gap:5px; } .papan__n--teks { font-size:1.12rem; }
 }
 
