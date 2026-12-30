@@ -23,7 +23,7 @@
    menyimpan berkas semua situs; kalau situs lain masih versi lama, yang tersimpan
    justru berkas lama. Bila terlanjur, naikkan ULANG: semua simpanan diambil baru.
    ========================================================================== */
-var V = "20261231c", ULANG = 1;
+var V = "20261231d", ULANG = 1;
 var VERSI = "pintar-" + V + "-" + ULANG;
 var LURING = "/luring.html";
 var HALAMAN = [
@@ -33,7 +33,7 @@ var HALAMAN = [
   "/desa-cantik-bpskukar/", "/desa-cantik-bpskukar/kelas.html"
 ];
 var BERKAS = [
-  "/assets/pintar.css", "/assets/pintar.js", "/assets/beranda.css", "/assets/fakta.js",
+  "/assets/pintar.css", "/assets/pintar.js", "/assets/gambar.js", "/assets/peta-garis.svg", "/assets/beranda.css", "/assets/fakta.js",
   "/indikator-strategis-bpskukar/assets/style.css", "/indikator-strategis-bpskukar/assets/data.js", "/indikator-strategis-bpskukar/assets/muat.js",
   "/indikator-strategis-bpskukar/assets/kartu.js", "/indikator-strategis-bpskukar/assets/app.js",
   "/katalog-data-bpskukar/assets/theme.css", "/katalog-data-bpskukar/assets/asisten.css", "/katalog-data-bpskukar/assets/asisten.js", "/katalog-data-bpskukar/assets/config.js",
