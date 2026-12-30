@@ -66,6 +66,8 @@ keempat situs ikut — tidak ada lagi yang perlu disalin.
 - Sesudah mengubah berkas, naikkan `V` di `sw.js` dan `?v=…` di halaman HTML dengan angka
   yang sama supaya pengunjung langsung mendapat yang baru. Kalau lupa, berkas baru tetap
   sampai dengan sendirinya: pengunjung melihat ajakan "Halaman ini punya versi baru".
+- Bila perubahan menyentuh beberapa repositori, terbitkan repositori ini **lebih dulu** dan
+  tunggu sampai tayang; situs lain memakai tema dari sini.
 
 ## Lisensi
 
