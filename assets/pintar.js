@@ -145,7 +145,7 @@
     atas.className = "patas"; atas.id = "pintarAtas";
     atas.innerHTML =
       '<div class="pintar" id="pintarBilah"><div class="pintar__in">' +
-        '<a class="pintar__merek" href="' + TAUTAN.pintu + '" title="PINTAR Kukar — Pusat Informasi &amp; Layanan Statistik Terpadu">' +
+        '<a class="pintar__merek" href="' + TAUTAN.pintu + '" title="PINTAR Kukar: Pusat Informasi &amp; Layanan Statistik Terpadu">' +
           '<span class="pintar__tanda">' + tanda() + "</span><span><b>PINTAR</b> <span>Kukar</span></span></a>" +
         '<nav class="pintar__menu" id="pintarMenu" aria-label="Situs PINTAR Kukar">' +
           MENU.map(function (m) { return menuSitus(m[0]) + m[1] + (m[0] === aktif ? '<i class="pgaris"></i>' : "") + "</a>"; }).join("") + "</nav>" +
@@ -215,7 +215,7 @@
     var daftar = function (j, d) { return '<div><p class="kaki__j">' + j + "</p><ul>" + d.map(function (x) { return "<li>" + (x[0] ? '<a href="' + e(x[0]) + '"' + (/^https/.test(x[0]) ? ' target="_blank" rel="noopener"' : "") + ">" + x[1] + "</a>" : x[1]) + "</li>"; }).join("") + "</ul></div>"; };
     k.insertAdjacentHTML("beforeend",
       '<div class="wrap kaki__grid"><div><div class="kaki__merek">' + tanda() + "PINTAR Kukar</div>" +
-        "<p>Pusat Informasi &amp; Layanan Statistik Terpadu — BPS Kabupaten Kutai Kartanegara. Data mencerdaskan bangsa.</p>" +
+        "<p>Pusat Informasi &amp; Layanan Statistik Terpadu BPS Kabupaten Kutai Kartanegara.</p>" +
         /* logo resmi muncul sendiri begitu berkasnya diunggah kantor (lihat PANDUAN-PASANG.md di katalog) */
         '<img class="kaki__logo" src="' + TAUTAN.katalog + 'assets/logo-bps.png" alt="Badan Pusat Statistik" loading="lazy" onerror="this.remove()"></div>' +
       daftar("Situs", [[TAUTAN.pintu, "Beranda"], [TAUTAN.indikator, "Indikator Strategis"], [TAUTAN.katalog, "Katalog Data &amp; Layanan PST"], [TAUTAN.descan, "Desa Cantik"]]) +
