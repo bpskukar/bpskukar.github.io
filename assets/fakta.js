@@ -38,7 +38,7 @@ window.FAKTA_HARIAN = (function () {
     var f = [];
     var F = function (o) { if (o && o.k) f.push(o); };
     var pst = "Sumber: Pelayanan Statistik Terpadu BPS Kabupaten Kutai Kartanegara";
-    var booklet = "Sumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara";
+    var booklet = "Sumber: Booklet Indikator Strategis BPS Kukar dan rilis resmi BPS";
 
     /* ===== A. Katalog data & layanan PST ===== */
     var rows = KAT && KAT.DATA ? KAT.DATA : [];
@@ -141,7 +141,7 @@ window.FAKTA_HARIAN = (function () {
         F({ k: judul + " " + arah + " dari " + aw + fmt(a, dec) + satuan + " (" + l0 + ") menjadi " + aw + fmt(b, dec) + satuan + " (" + l1 + ").", c: catatan || "", s: booklet,
             a: [{ t: "Lihat grafiknya", h: T.indikator + anchor, u: 1 }, { t: "Apa artinya?", h: T.katalog + "glosarium.html#" + glos }] });
       };
-      seri(D.kemiskinan, "p0", 2, "%", "Persentase penduduk miskin Kukar", "#kemiskinan", "p0", "Lima tahun terakhir, dari Booklet Indikator Strategis.");
+      seri(D.kemiskinan, "p0", 2, "%", "Persentase penduduk miskin Kukar", "#kemiskinan", "p0", "Lima tahun terakhir, dari Susenas Maret BPS.");
       seri(D.ipm, "nilai", 2, "", "IPM Kukar", "#manusia", "ipm", "");
       seri(D.pdrbTahun, "lpe", 2, "%", "Pertumbuhan ekonomi Kukar", "#ekonomi", "lpe", "Tanda * berarti angka sementara.");
       seri(D.kemiskinan, "garis", 0, " per kapita per bulan", "Garis kemiskinan Kukar", "#kemiskinan", "garis-kemiskinan", "Penduduk tergolong miskin bila pengeluaran per kapita per bulan di bawah angka ini.", "Rp");
