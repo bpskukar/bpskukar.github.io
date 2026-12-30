@@ -73,7 +73,7 @@
   /* Lapis 2 — menu di dalam situs. "#…" = bagian di halaman utama situs itu;
      selain itu kunci halaman di TAUTAN. */
   var SUB = {
-    pintu:     ["Beranda", [["#hariini", "Hari ini"], ["#gerbang", "Isi PINTAR"], ["#sorotan", "Angka sorotan"], ["#layanan", "Layanan cepat"], ["#tentang", "Tentang"]]],
+    pintu:     ["Beranda", [["#hariini", "Hari ini"], ["#gerbang", "Isi PINTAR"], ["#layanan", "Layanan cepat"], ["#tentang", "Tentang"]]],
     indikator: ["Indikator Strategis", [["#ringkasan", "Ringkasan"], ["#ekonomi", "Ekonomi"], ["#kependudukan", "Kependudukan"], ["#manusia", "Pembangunan Manusia"],
                 ["#kemiskinan", "Kemiskinan"], ["#bandingkan", "Bandingkan"], ["#rekomendasi", "Rekomendasi"], ["#sumber", "Sumber"]]],
     katalog:   ["Layanan PST", [["katalog", "Katalog Data"], ["glosarium", "Glosarium"], ["konsultasi", "Konsultasi Daring"], ["sahabat", "Sahabat Data"], ["pegawai", "Ruang Pegawai"]]],
@@ -157,7 +157,6 @@
             'PINTAR Kukar akan muncul seperti aplikasi.<br><button type="button" id="pintarIosTutup">Mengerti</button></div>' +
         "</div></div></div>" +
       (S ? '<nav class="psub" id="pintarSub" aria-label="Menu ' + S[0] + '"><div class="psub__in">' +
-        '<a class="psub__judul" href="' + TAUTAN[aktif] + '">' + garis(IKON[aktif], 19) + S[0] + "</a>" +
         '<div class="psub__gulir">' + S[1].map(function (x) {
           var bagian = x[0].charAt(0) === "#";
           return '<a href="' + (bagian ? (situs === aktif ? "" : TAUTAN[aktif]) + x[0] : TAUTAN[x[0]]) + '"' + (x[0] === situs ? ' aria-current="page"' : "") + ">" + x[1] + "</a>";
@@ -235,36 +234,23 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", siap); else siap();
 
   /* --------------------------------------------- perpindahan halaman */
-  /* 1) Arah gerak mengikuti urutan menu; dari beranda, pintu situs tujuan membesar menjadi heronya. */
+  /* 1) Arah gerak mengikuti urutan menu. */
   var URUT = ["pintu", "indikator", "katalog", "descan"];
   function situsDari(alamat) {
     var p; try { var u = new URL(alamat, location.href); if (u.origin !== location.origin) return ""; p = u.pathname; } catch (e) { return ""; }
     if (p === "/" || p === "/index.html") return "pintu";
     return ["indikator", "katalog", "descan"].filter(function (k) { return p.indexOf(TAUTAN[k]) === 0; })[0] || "";
   }
-  function pintuKe(kunci) {
-    var a = document.querySelector('.pintu a[data-s="' + kunci + '"]'), h = document.querySelector(".hero"); if (!a || !h) return null;
-    var r = a.getBoundingClientRect();
-    return r.bottom > 140 && r.top < window.innerHeight - 40 ? [a, h] : null;
-  }
-  function namai(p, buka) { p[0].style.viewTransitionName = buka ? "pintar-hero" : ""; p[1].style.viewTransitionName = buka ? "none" : ""; }
-  function titip(isi) {          /* pesan sekali pakai dari halaman lama ke halaman baru */
-    try { if (isi) sessionStorage.setItem("pintar.gerak", isi); else { isi = sessionStorage.getItem("pintar.gerak"); sessionStorage.removeItem("pintar.gerak"); } } catch (e) { /* abaikan */ }
-    return isi;
-  }
-  function siapkanGerak(vt, dari, ke, masuk) {
-    if (!vt || !dari || !ke) return;
-    var a = URUT.indexOf(dari), b = URUT.indexOf(ke), p = !masuk && dari === "pintu" && ke !== dari ? pintuKe(ke) : null;
-    var lewat = masuk ? titip() === "pintu" : !!p; if (p) titip("pintu");
-    if (vt.types && vt.types.add) { if (lewat) vt.types.add("pintu"); else if (a !== b) vt.types.add(b > a ? "maju" : "mundur"); }
-    if (p) { namai(p, true); var tutup = function () { namai(p, false); }; vt.finished.then(tutup, tutup); }
+  function siapkanGerak(vt, dari, ke) {
+    var a = URUT.indexOf(dari), b = URUT.indexOf(ke);
+    if (vt && vt.types && vt.types.add && a >= 0 && b >= 0 && a !== b) vt.types.add(b > a ? "maju" : "mundur");
   }
   window.addEventListener("pageswap", function (e) {
-    var a = e.activation; if (e.viewTransition && a && a.entry && a.entry.url) siapkanGerak(e.viewTransition, aktif, situsDari(a.entry.url), false);
+    var a = e.activation; if (e.viewTransition && a && a.entry && a.entry.url) siapkanGerak(e.viewTransition, aktif, situsDari(a.entry.url));
   });
   window.addEventListener("pagereveal", function (e) {
     var a = window.navigation && window.navigation.activation;
-    if (e.viewTransition && a && a.from && a.from.url) siapkanGerak(e.viewTransition, situsDari(a.from.url), aktif, true);
+    if (e.viewTransition && a && a.from && a.from.url) siapkanGerak(e.viewTransition, situsDari(a.from.url), aktif);
   });
 
   /* 2) Halaman tujuan disiapkan saat penunjuk mendekat / jari menyentuh, sebelum klik selesai.
