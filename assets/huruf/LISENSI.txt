@@ -1,0 +1,14 @@
+Huruf di folder ini berlisensi SIL Open Font License 1.1 (https://openfontlicense.org)
+dan boleh dipakai serta disebarkan bersama situs ini.
+
+plus-jakarta-sans.woff2         Copyright 2020 The Plus Jakarta Sans Project Authors
+                                https://github.com/tokotype/PlusJakartaSans
+inter.woff2                     Copyright 2020 The Inter Project Authors
+                                https://github.com/rsms/inter
+literata.woff2,
+literata-miring.woff2           Copyright 2017 The Literata Project Authors
+                                https://github.com/googlefonts/literata
+jetbrains-mono.woff2            Copyright 2020 The JetBrains Mono Project Authors
+                                https://github.com/JetBrains/JetBrainsMono
+
+Berkasnya potongan huruf Latin (variable font) dari paket @fontsource-variable.
