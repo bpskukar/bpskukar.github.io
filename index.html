@@ -24,28 +24,37 @@
 <meta name="mobile-web-app-capable" content="yes">
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain, dipakai keempat situs -->
-<script src="/assets/pintar.js?v=20261231c" data-situs="pintu"></script>
+<script src="/assets/pintar.js?v=20261231d" data-situs="pintu"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231c">
-<link rel="stylesheet" href="/assets/beranda.css?v=20261231c">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231d">
+<link rel="stylesheet" href="/assets/beranda.css?v=20261231d">
 </head>
 <body>
 
 <section class="hero hero--tumpu">
   <div class="hero__in">
-    <h1>Satu pintu untuk angka dan layanan statistik Kutai Kartanegara</h1>
-    <p class="lede">Lihat angka Kukar, cari data yang tersedia, minta data, atau konsultasi dengan pegawai BPS lewat Zoom.</p>
-    <div class="pcari">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input type="search" id="q" placeholder="Cari angka atau data, misalnya IPM atau penduduk miskin" aria-label="Cari angka atau data" autocomplete="off">
-    </div>
-    <div class="pcontoh">Coba:
-      <button type="button" data-q="IPM">IPM</button>
-      <button type="button" data-q="penduduk miskin">penduduk miskin</button>
-      <button type="button" data-q="PDRB">PDRB</button>
-      <button type="button" data-q="pengangguran">pengangguran</button>
-      <button type="button" data-q="data per desa">data per desa</button>
+    <div class="hero__dua">
+      <div>
+        <h1>Satu pintu untuk angka dan layanan statistik Kutai Kartanegara</h1>
+        <p class="lede">Lihat angka Kukar, cari data yang tersedia, minta data, atau konsultasi dengan pegawai BPS lewat Zoom.</p>
+        <div class="pcari">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input type="search" id="q" placeholder="Cari angka atau data, misalnya IPM atau penduduk miskin" aria-label="Cari angka atau data" autocomplete="off">
+        </div>
+        <div class="pcontoh">Coba:
+          <button type="button" data-q="IPM">IPM</button>
+          <button type="button" data-q="penduduk miskin">penduduk miskin</button>
+          <button type="button" data-q="PDRB">PDRB</button>
+          <button type="button" data-q="pengangguran">pengangguran</button>
+          <button type="button" data-q="data per desa">data per desa</button>
+        </div>
+      </div>
+      <!-- peta 20 kecamatan, digambar skrip di bawah. Jalan lain ke isinya: katalog #kecamatan -->
+      <div class="hero__gambar petak-kukar">
+        <div class="petak-kukar__peta" id="petaKukar"></div>
+        <p class="hero__ket"><b id="petaNama">20 kecamatan</b><span id="petaKet">Pilih di peta untuk membuka Kecamatan Dalam Angka 2026, atau lihat <a href="/katalog-data-bpskukar/#kecamatan">daftarnya</a>.</span></p>
+      </div>
     </div>
     <div class="hasil" id="hasil" hidden>
       <div class="hasil__kotak">
@@ -90,25 +99,22 @@
     <p>Dari setiap indikator Anda bisa langsung meminta datanya di katalog. Kalau ingin belajar membaca dan mengelola data, buka Kelas Statistik Desa.</p>
     <div class="gerbang">
       <a class="angka" href="/indikator-strategis-bpskukar/" data-pintar="indikator">
-        <div class="gerbang__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></svg></div>
+        <div class="gerbang__gambar" id="gbrIndikator"></div>
         <h3>Indikator Strategis Kukar</h3>
-        <p>Angka penduduk, ketenagakerjaan, PDRB, IPM, dan kemiskinan dari Booklet Indikator Strategis BPS dan rilis resmi BPS.</p>
-        <ul><li>Grafik tren 2021–2025 dan kartogram Kalimantan Timur</li><li>Bandingkan periode triwulan</li><li>Tombol “Minta data” di tiap indikator</li></ul>
-        <span class="masuk">Lihat angka →</span>
+        <p>Angka penduduk, ketenagakerjaan, PDRB, IPM, dan kemiskinan, lengkap dengan grafik tren dan perbandingan dengan kabupaten/kota lain di Kaltim.</p>
+        <span class="masuk">Lihat angka</span>
       </a>
       <a class="data" href="/katalog-data-bpskukar/" data-pintar="katalog">
-        <div class="gerbang__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div class="gerbang__gambar" id="gbrKatalog"></div>
         <h3>Katalog Data &amp; Layanan PST</h3>
-        <p>Cek data apa saja yang tersedia dan sampai tingkat mana, unduh yang sudah terbit, atau ajukan permintaan ke Pelayanan Statistik Terpadu (PST).</p>
-        <ul><li>Katalog ragam data dengan tautan langsung ke publikasi</li><li>Konsultasi daring via Zoom, jadwal paling cepat besok</li><li>Kode tiket untuk memantau permintaan</li></ul>
-        <span class="masuk">Buka layanan →</span>
+        <p>Cek data apa saja yang tersedia dan sampai tingkat mana, unduh yang sudah terbit, ajukan permintaan, atau konsultasi lewat Zoom.</p>
+        <span class="masuk">Buka layanan</span>
       </a>
       <a class="desa" href="/desa-cantik-bpskukar/" data-pintar="descan">
-        <div class="gerbang__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg></div>
+        <div class="gerbang__gambar"><img src="/desa-cantik-bpskukar/assets/foto/monev-2024-diskusi-aparat-desa.jpg" alt="Diskusi kebutuhan data bersama aparat desa" loading="lazy"></div>
         <h3>Desa Cantik &amp; Kelas Statistik Desa</h3>
-        <p>Desa binaan BPS di Kutai Kartanegara, cara pembinaannya, dan kelas statistik yang bisa diikuti siapa saja.</p>
-        <ul><li>Capaian 2022–2026 dan tiga kali terbaik se-Kaltim</li><li>15 modul belajar, 106 soal latihan, tanpa pendaftaran</li><li>Dari membaca angka sampai DTSEN dan FASIH</li></ul>
-        <span class="masuk">Mulai belajar →</span>
+        <p>Desa binaan BPS di Kutai Kartanegara dan capaiannya, serta 15 modul belajar statistik yang bisa diikuti siapa saja tanpa mendaftar.</p>
+        <span class="masuk">Mulai belajar</span>
       </a>
     </div>
   </div>
@@ -200,17 +206,18 @@
 
 <!-- Satu sumber kunci & data: dibaca dari dua situs saudara (satu domain). Bila salah satu
      belum terpasang, beranda tetap tampil; hanya pencarian/angka sorotannya yang kosong. -->
-<script src="/katalog-data-bpskukar/assets/config.js?v=20261231c"></script>
-<script src="/katalog-data-bpskukar/assets/katalog.js?v=20261231c"></script>
-<script src="/katalog-data-bpskukar/assets/cari.js?v=20261231c"></script>
-<script src="/katalog-data-bpskukar/assets/glosarium.js?v=20261231c"></script>
-<script src="/katalog-data-bpskukar/assets/terbitan-awal.js?v=20261231c"></script>
-<script src="/indikator-strategis-bpskukar/assets/data.js?v=20261231c"></script>
-<script src="/indikator-strategis-bpskukar/assets/muat.js?v=20261231c"></script>
-<script src="/indikator-strategis-bpskukar/assets/kartu.js?v=20261231c"></script>
-<script src="/desa-cantik-bpskukar/assets/capaian.js?v=20261231c"></script>
-<script src="/assets/fakta.js?v=20261231c"></script>
-<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231c" defer></script>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231d"></script>
+<script src="/katalog-data-bpskukar/assets/katalog.js?v=20261231d"></script>
+<script src="/katalog-data-bpskukar/assets/cari.js?v=20261231d"></script>
+<script src="/katalog-data-bpskukar/assets/glosarium.js?v=20261231d"></script>
+<script src="/katalog-data-bpskukar/assets/terbitan-awal.js?v=20261231d"></script>
+<script src="/indikator-strategis-bpskukar/assets/data.js?v=20261231d"></script>
+<script src="/indikator-strategis-bpskukar/assets/muat.js?v=20261231d"></script>
+<script src="/indikator-strategis-bpskukar/assets/kartu.js?v=20261231d"></script>
+<script src="/desa-cantik-bpskukar/assets/capaian.js?v=20261231d"></script>
+<script src="/assets/gambar.js?v=20261231d"></script>
+<script src="/assets/fakta.js?v=20261231d"></script>
+<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231d" defer></script>
 <script>
 (function () {
   "use strict";
@@ -226,15 +233,56 @@
   if (K.SUREL) document.getElementById("kSurel").textContent = K.SUREL;
   Array.prototype.forEach.call(document.querySelectorAll("a[data-pintar]"), function (a) { if (T[a.dataset.pintar]) a.href = T[a.dataset.pintar]; });
 
+  /* ---- peta kecamatan di kepala halaman ---- */
+  var G = window.GAMBAR;
+  (function () {
+    var w = document.getElementById("petaKukar"); if (!G || !w) return;
+    var tautan = {}; ((KAT && KAT.KECAMATAN) || []).forEach(function (k) { tautan[k[0]] = k[2]; });
+    w.innerHTML = '<svg class="peta" viewBox="0 0 ' + G.KUKAR.w + " " + G.KUKAR.h + '" aria-hidden="true">' + G.KUKAR.d.map(function (k) {
+      return (tautan[k[0]] ? '<a href="' + esc(tautan[k[0]]) + '" target="_blank" rel="noopener" tabindex="-1" data-n="' + esc(k[0]) + '">' : "<a>") + '<path d="' + k[1] + '"/></a>';
+    }).join("") + "</svg>";
+    var nama = document.getElementById("petaNama"), ket = document.getElementById("petaKet"), awalN = nama.textContent, awalK = ket.innerHTML;
+    w.addEventListener("pointerover", function (e) { var a = e.target.closest("a[data-n]"); if (!a) return; nama.textContent = "Kecamatan " + a.dataset.n; ket.textContent = "Klik untuk membuka Kecamatan Dalam Angka 2026."; });
+    w.addEventListener("pointerleave", function () { nama.textContent = awalN; ket.innerHTML = awalK; });
+  })();
+
+  /* ---- gambar di kartu situs ---- */
+  function gambarKartu() {
+    var a = document.getElementById("gbrIndikator"), d = IND && IND.ipm;
+    if (G && a && d && d.nilai && d.nilai.length > 1) {
+      var v = d.nilai.map(Number), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), X = function (i) { return 34 + i * 292 / (v.length - 1); }, Y = function (n) { return 108 - (n - lo) / ((hi - lo) || 1) * 66; };
+      var p = "M" + v.map(function (n, i) { return X(i) + " " + Math.round(Y(n)); }).join("L");
+      a.innerHTML = '<svg viewBox="0 0 360 152" role="img" aria-label="Grafik IPM Kutai Kartanegara ' + esc(d.label[0]) + " sampai " + esc(d.label[v.length - 1]) + '"><text class="gk__j" x="18" y="26">Indeks Pembangunan Manusia</text>' +
+        '<path class="gk__isi" d="' + p + "L" + X(v.length - 1) + " 122L34 122z\"/><path class=\"gk__sb\" d=\"M18 122H342\"/><path class=\"gk__g\" d=\"" + p + '"/>' +
+        v.map(function (n, i) { var u = i === v.length - 1; return '<circle class="gk__t' + (u ? " is-u" : "") + '" cx="' + X(i) + '" cy="' + Math.round(Y(n)) + '" r="' + (u ? 5 : 3.5) + '"/>' + (u || !i ? '<text class="gk__n" x="' + X(i) + '" y="' + (Math.round(Y(n)) - 11) + '">' + fmt(n, 2) + "</text>" : "") + '<text class="gk__x" x="' + X(i) + '" y="140">' + esc(d.label[i]) + "</text>"; }).join("") + "</svg>";
+    }
+    var b = document.getElementById("gbrKatalog");
+    if (b && KAT && KAT.DATA && !b.firstChild) {
+      var pilih = [["Persentase penduduk miskin", "ada"], ["PDRB menurut lapangan usaha", "ada"], ["", "mohon"], ["", "tidak"]].map(function (x) { return KAT.DATA.filter(function (z) { return z.st === x[1] && z.n.indexOf(x[0]) === 0 && z.n.length < 46; })[0]; }).filter(Boolean);
+      b.innerHTML = '<div class="gk-daftar">' + pilih.map(function (z) { return '<div><span>' + esc(z.n) + '</span><i class="pill ' + z.st + '">' + esc(LABEL[z.st]) + "</i></div>"; }).join("") + "</div>";
+    }
+  }
+
   /* ---- angka sorotan ---- */
+  function mini(it) {
+    if (!G || !IND) return "";
+    var s = seriFakta(IND, it.id), g = "", k = "", hit = { penduduk: function (r) { return Number(r.laki) + Number(r.perempuan); }, tpt: function (r) { return Number(r.tpt); }, p0: function (r) { return Number(r.miskin); } }[it.id];
+    if (s) { g = G.tren(s.nilai, "Tren " + s.label[0] + " sampai " + s.label[s.label.length - 1]); k = (s.label[0] + "–" + s.label[s.label.length - 1]).replace(/\*/g, ""); }
+    else if (hit) {
+      var b = (IND.wilayah || []).map(function (r) { return { home: r.home, v: hit(r) }; }).filter(function (r) { return !isNaN(r.v); }).sort(function (x, y) { return y.v - x.v; }), u = b.map(function (r) { return !!r.home; }).indexOf(true) + 1;
+      if (u) { g = G.urutan(b, "Urutan ke-" + u + " terbesar dari " + b.length + " kabupaten/kota di Kaltim"); k = "ke-" + u + " dari " + b.length; }
+    }
+    return g ? '<figure class="mini">' + g + "<figcaption>" + k + "</figcaption></figure>" : "";
+  }
   var ANCHOR = { ekonomi: "#ekonomi", manusia: "#manusia", pemerataan: "#kemiskinan", demografi: "#kependudukan", ketenagakerjaan: "#kependudukan" };
   function gambarSorot(info) {
+    gambarKartu();
     var w = document.getElementById("sorot"), ket = document.getElementById("sorotKet");
     if (!IND || !IND.indikator) { w.innerHTML = ""; ket.textContent = "Angka belum tersedia."; return; }
     var ids = (IND.teks && IND.teks.hero && IND.teks.hero.mini) || ["penduduk", "lpe", "ipm", "p0"];
     var pilih = ids.map(function (id) { return IND.indikator.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean).slice(0, 4);
     w.innerHTML = pilih.map(function (it) {
-      return '<a href="' + T.indikator + (ANCHOR[it.kat] || "#ringkasan") + '"><div class="n">' + fmt(it.value, it.dec) + (it.unit ? "<i>" + esc(it.unit) + "</i>" : "") + "</div>" +
+      return '<a href="' + T.indikator + (ANCHOR[it.kat] || "#ringkasan") + '">' + mini(it) + '<div class="n">' + fmt(it.value, it.dec) + (it.unit ? "<i>" + esc(it.unit) + "</i>" : "") + "</div>" +
         '<div class="l">' + esc(it.label) + (it.abbr ? "<small>" + esc(it.abbr) + "</small>" : "") + "</div></a>";
     }).join("");
     var s = { server: "Isi terbit versi " + (info.versi || "-") + (info.diubah_pada ? ", diperbarui " + new Date(info.diubah_pada).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : ""),

@@ -42,6 +42,8 @@ sw.js                 service worker: pindah halaman cepat, tetap terbaca luring
 luring.html           halaman saat tidak ada sambungan
 assets/pintar.css     TEMA BERSAMA keempat situs: warna, huruf, bilah, kepala halaman, papan angka, tombol, kaki halaman, gerak
 assets/pintar.js      BINGKAI BERSAMA: bilah atas, menu tiap situs, bilah bawah HP, kaki halaman, tema gelap, perpindahan halaman
+assets/gambar.js      peta Kukar/Kaltim dan grafik mini bersama (batas wilayah: cahyadsn/wilayah_boundaries, MIT)
+assets/peta-garis.svg garis peta samar di kepala halaman turunan
 assets/beranda.css    gaya khas beranda saja
 assets/huruf/         huruf (Plus Jakarta Sans, Inter, Literata, JetBrains Mono; lisensi OFL)
 assets/ikon/          ikon aplikasi (192, 512, maskable, apple-touch-icon)
