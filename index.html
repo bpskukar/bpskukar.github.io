@@ -24,11 +24,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain, dipakai keempat situs -->
-<script src="/assets/pintar.js?v=20261231d" data-situs="pintu"></script>
+<script src="/assets/pintar.js?v=20261231e" data-situs="pintu"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231d">
-<link rel="stylesheet" href="/assets/beranda.css?v=20261231d">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231e">
+<link rel="stylesheet" href="/assets/beranda.css?v=20261231e">
 </head>
 <body>
 
@@ -206,18 +206,18 @@
 
 <!-- Satu sumber kunci & data: dibaca dari dua situs saudara (satu domain). Bila salah satu
      belum terpasang, beranda tetap tampil; hanya pencarian/angka sorotannya yang kosong. -->
-<script src="/katalog-data-bpskukar/assets/config.js?v=20261231d"></script>
-<script src="/katalog-data-bpskukar/assets/katalog.js?v=20261231d"></script>
-<script src="/katalog-data-bpskukar/assets/cari.js?v=20261231d"></script>
-<script src="/katalog-data-bpskukar/assets/glosarium.js?v=20261231d"></script>
-<script src="/katalog-data-bpskukar/assets/terbitan-awal.js?v=20261231d"></script>
-<script src="/indikator-strategis-bpskukar/assets/data.js?v=20261231d"></script>
-<script src="/indikator-strategis-bpskukar/assets/muat.js?v=20261231d"></script>
-<script src="/indikator-strategis-bpskukar/assets/kartu.js?v=20261231d"></script>
-<script src="/desa-cantik-bpskukar/assets/capaian.js?v=20261231d"></script>
-<script src="/assets/gambar.js?v=20261231d"></script>
-<script src="/assets/fakta.js?v=20261231d"></script>
-<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231d" defer></script>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231e"></script>
+<script src="/katalog-data-bpskukar/assets/katalog.js?v=20261231e"></script>
+<script src="/katalog-data-bpskukar/assets/cari.js?v=20261231e"></script>
+<script src="/katalog-data-bpskukar/assets/glosarium.js?v=20261231e"></script>
+<script src="/katalog-data-bpskukar/assets/terbitan-awal.js?v=20261231e"></script>
+<script src="/indikator-strategis-bpskukar/assets/data.js?v=20261231e"></script>
+<script src="/indikator-strategis-bpskukar/assets/muat.js?v=20261231e"></script>
+<script src="/indikator-strategis-bpskukar/assets/kartu.js?v=20261231e"></script>
+<script src="/desa-cantik-bpskukar/assets/capaian.js?v=20261231e"></script>
+<script src="/assets/gambar.js?v=20261231e"></script>
+<script src="/assets/fakta.js?v=20261231e"></script>
+<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231e" defer></script>
 <script>
 (function () {
   "use strict";
@@ -287,7 +287,7 @@
     }).join("");
     var s = { server: "Isi terbit versi " + (info.versi || "-") + (info.diubah_pada ? ", diperbarui " + new Date(info.diubah_pada).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : ""),
               cache: "Server sedang tidak terjangkau; menampilkan salinan terakhir.", demo: "Mode demo: isi dari simpanan peramban.", awal: "Isi dari berkas awal situs indikator." }[info.sumber] || "";
-    ket.textContent = (s ? s.replace(/[.;]?$/, ". ") : "") + "Sumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara.";
+    ket.textContent = (s ? s.replace(/[.;]?$/, ". ") : "") + "Sumber: Booklet Indikator Strategis BPS Kukar dan rilis resmi BPS.";
   }
   /* Gambar dulu dari isi yang sudah ada di perangkat (seketika), lalu cocokkan dengan server.
      siapInd = isi pertama yang bisa dipakai; indBaru = isi server, hanya bila berbeda. */
