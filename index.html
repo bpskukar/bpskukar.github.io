@@ -24,60 +24,61 @@
 <meta name="mobile-web-app-capable" content="yes">
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain, dipakai keempat situs -->
-<script src="/assets/pintar.js?v=20261231b" data-situs="pintu"></script>
+<script src="/assets/pintar.js?v=20261231c" data-situs="pintu"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231b">
-<link rel="stylesheet" href="/assets/beranda.css?v=20261231b">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231c">
+<link rel="stylesheet" href="/assets/beranda.css?v=20261231c">
 </head>
 <body>
 
-<section class="hero hero--pintu">
+<section class="hero hero--tumpu">
   <div class="hero__in">
-    <div class="hero__grid">
-      <div class="hero__teks">
-        <p class="kicker">Pusat Informasi &amp; Layanan Statistik Terpadu · BPS Kabupaten Kutai Kartanegara</p>
-        <h1>Satu pintu untuk <em>angka</em> dan <em>layanan</em> statistik Kutai Kartanegara</h1>
-        <p class="lede">Lihat angka Kukar, cari data yang tersedia, minta data, atau konsultasi dengan pegawai BPS lewat Zoom.</p>
-        <div class="pcari">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-          <input type="search" id="q" placeholder="Cari angka atau data, misalnya IPM atau penduduk miskin" aria-label="Cari angka atau data" autocomplete="off">
-        </div>
-        <div class="pcontoh">Coba:
-          <button type="button" data-q="IPM">IPM</button>
-          <button type="button" data-q="penduduk miskin">penduduk miskin</button>
-          <button type="button" data-q="PDRB">PDRB</button>
-          <button type="button" data-q="pengangguran">pengangguran</button>
-          <button type="button" data-q="data per desa">data per desa</button>
-        </div>
-      </div>
-
-      <!-- tiga pintu: jalan tercepat ke tiap situs. data-s dipakai pintar.js untuk gerak perpindahan -->
-      <nav class="pintu" aria-label="Masuk ke situs">
-        <a href="/indikator-strategis-bpskukar/" data-s="indikator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></svg><b>Indikator Strategis</b><small>Lihat angka Kukar</small></a>
-        <a href="/katalog-data-bpskukar/" data-s="katalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><b>Katalog &amp; Layanan</b><small>Cari dan minta data</small></a>
-        <a href="/desa-cantik-bpskukar/" data-s="descan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg><b>Desa Cantik</b><small>Belajar statistik desa</small></a>
-      </nav>
-
-      <div class="hasil" id="hasil" hidden>
-        <div class="hasil__kotak">
-          <div><h3 class="angka">Angka</h3><div id="hasilAngka"></div></div>
-          <div><h3 class="data">Ragam data</h3><div id="hasilData"></div></div>
-          <div class="hasil__istilah" id="hasilIstilah" hidden></div>
-          <div class="hasil__kaki" id="hasilKaki"></div>
-        </div>
+    <h1>Satu pintu untuk angka dan layanan statistik Kutai Kartanegara</h1>
+    <p class="lede">Lihat angka Kukar, cari data yang tersedia, minta data, atau konsultasi dengan pegawai BPS lewat Zoom.</p>
+    <div class="pcari">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input type="search" id="q" placeholder="Cari angka atau data, misalnya IPM atau penduduk miskin" aria-label="Cari angka atau data" autocomplete="off">
+    </div>
+    <div class="pcontoh">Coba:
+      <button type="button" data-q="IPM">IPM</button>
+      <button type="button" data-q="penduduk miskin">penduduk miskin</button>
+      <button type="button" data-q="PDRB">PDRB</button>
+      <button type="button" data-q="pengangguran">pengangguran</button>
+      <button type="button" data-q="data per desa">data per desa</button>
+    </div>
+    <div class="hasil" id="hasil" hidden>
+      <div class="hasil__kotak">
+        <div><h3 class="angka">Angka</h3><div id="hasilAngka"></div></div>
+        <div><h3 class="data">Ragam data</h3><div id="hasilData"></div></div>
+        <div class="hasil__istilah" id="hasilIstilah" hidden></div>
+        <div class="hasil__kaki" id="hasilKaki"></div>
       </div>
     </div>
   </div>
 </section>
 
+<div class="wrap tumpu">
+  <nav class="papan papan--3" id="masuk" aria-label="Masuk ke situs">
+    <a class="papan__i masuk-situs angka" href="/indikator-strategis-bpskukar/" data-s="indikator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></svg><span><b>Indikator Strategis</b><span class="papan__k">Penduduk, ekonomi, IPM, kemiskinan, dan ketenagakerjaan Kukar</span></span></a>
+    <a class="papan__i masuk-situs data" href="/katalog-data-bpskukar/" data-s="katalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span><b>Katalog &amp; Layanan</b><span class="papan__k">Cari data, ajukan permintaan, atau konsultasi lewat Zoom</span></span></a>
+    <a class="papan__i masuk-situs desa" href="/desa-cantik-bpskukar/" data-s="descan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg><span><b>Desa Cantik</b><span class="papan__k">Desa binaan BPS dan kelas statistik untuk perangkat desa</span></span></a>
+  </nav>
+</div>
+
 <section class="blok" id="hariini">
   <div class="wrap">
-    <div class="kicker">Hari ini</div>
     <h2>Yang baru dari BPS Kukar</h2>
     <p>Angka yang berganti setiap hari kerja dan daftar terbitan terbaru.</p>
     <div class="hariini">
-      <div class="fakta" id="fakta"><div class="fakta__m">Memuat angka…</div></div>
+      <div class="hariini__kiri">
+        <div class="fakta" id="fakta"><div class="fakta__m">Memuat angka…</div></div>
+        <div class="kotak-sorot" id="sorotan">
+          <h3>Empat angka utama Kukar</h3>
+          <div class="sorot" id="sorot"></div>
+          <div class="sorot__ket" id="sorotKet"></div>
+        </div>
+      </div>
       <div class="terbit" id="terbit"><div class="kicker" style="color:var(--layanan-teks)">Terbit baru</div><div class="terbit__kosong">Memuat…</div></div>
     </div>
   </div>
@@ -85,7 +86,6 @@
 
 <section class="blok" id="gerbang">
   <div class="wrap">
-    <div class="kicker">Isi PINTAR Kukar</div>
     <h2>Pilih yang Anda perlukan</h2>
     <p>Dari setiap indikator Anda bisa langsung meminta datanya di katalog. Kalau ingin belajar membaca dan mengelola data, buka Kelas Statistik Desa.</p>
     <div class="gerbang">
@@ -114,19 +114,8 @@
   </div>
 </section>
 
-<section class="blok" id="sorotan">
-  <div class="wrap">
-    <div class="kicker" style="color:var(--angka-teks)">Angka sorotan</div>
-    <h2>Empat angka utama Kukar</h2>
-    <p>Diambil dari halaman Indikator Strategis.</p>
-    <div class="sorot" id="sorot"></div>
-    <div class="sorot__ket" id="sorotKet"></div>
-  </div>
-</section>
-
 <section class="blok" id="layanan">
   <div class="wrap">
-    <div class="kicker">Layanan cepat</div>
     <h2>Layanan yang sering dipakai</h2>
     <p>Semua layanan konsultasi dan perpustakaan gratis.</p>
     <div class="layanan">
@@ -160,7 +149,6 @@
 
 <section class="blok" id="alur">
   <div class="wrap">
-    <div class="kicker">Dari angka ke layanan</div>
     <h2>Cara meminta data</h2>
     <p>Mulai dari angka yang Anda lihat di Indikator Strategis.</p>
     <div class="alur">
@@ -187,7 +175,6 @@
 
 <section class="blok blok--akhir" id="tentang">
   <div class="wrap">
-    <div class="kicker">Tentang</div>
     <h2>Apa itu PINTAR Kukar?</h2>
     <div class="tentang">
       <div class="kartu">
@@ -213,17 +200,17 @@
 
 <!-- Satu sumber kunci & data: dibaca dari dua situs saudara (satu domain). Bila salah satu
      belum terpasang, beranda tetap tampil; hanya pencarian/angka sorotannya yang kosong. -->
-<script src="/katalog-data-bpskukar/assets/config.js?v=20261231b"></script>
-<script src="/katalog-data-bpskukar/assets/katalog.js?v=20261231b"></script>
-<script src="/katalog-data-bpskukar/assets/cari.js?v=20261231b"></script>
-<script src="/katalog-data-bpskukar/assets/glosarium.js?v=20261231b"></script>
-<script src="/katalog-data-bpskukar/assets/terbitan-awal.js?v=20261231b"></script>
-<script src="/indikator-strategis-bpskukar/assets/data.js?v=20261231b"></script>
-<script src="/indikator-strategis-bpskukar/assets/muat.js?v=20261231b"></script>
-<script src="/indikator-strategis-bpskukar/assets/kartu.js?v=20261231b"></script>
-<script src="/desa-cantik-bpskukar/assets/capaian.js?v=20261231b"></script>
-<script src="/assets/fakta.js?v=20261231b"></script>
-<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231b" defer></script>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231c"></script>
+<script src="/katalog-data-bpskukar/assets/katalog.js?v=20261231c"></script>
+<script src="/katalog-data-bpskukar/assets/cari.js?v=20261231c"></script>
+<script src="/katalog-data-bpskukar/assets/glosarium.js?v=20261231c"></script>
+<script src="/katalog-data-bpskukar/assets/terbitan-awal.js?v=20261231c"></script>
+<script src="/indikator-strategis-bpskukar/assets/data.js?v=20261231c"></script>
+<script src="/indikator-strategis-bpskukar/assets/muat.js?v=20261231c"></script>
+<script src="/indikator-strategis-bpskukar/assets/kartu.js?v=20261231c"></script>
+<script src="/desa-cantik-bpskukar/assets/capaian.js?v=20261231c"></script>
+<script src="/assets/fakta.js?v=20261231c"></script>
+<script src="/katalog-data-bpskukar/assets/asisten.js?v=20261231c" defer></script>
 <script>
 (function () {
   "use strict";
@@ -248,11 +235,11 @@
     var pilih = ids.map(function (id) { return IND.indikator.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean).slice(0, 4);
     w.innerHTML = pilih.map(function (it) {
       return '<a href="' + T.indikator + (ANCHOR[it.kat] || "#ringkasan") + '"><div class="n">' + fmt(it.value, it.dec) + (it.unit ? "<i>" + esc(it.unit) + "</i>" : "") + "</div>" +
-        '<div class="l">' + esc(it.label) + (it.abbr ? " · " + esc(it.abbr) : "") + "</div></a>";
+        '<div class="l">' + esc(it.label) + (it.abbr ? "<small>" + esc(it.abbr) + "</small>" : "") + "</div></a>";
     }).join("");
     var s = { server: "Isi terbit versi " + (info.versi || "-") + (info.diubah_pada ? ", diperbarui " + new Date(info.diubah_pada).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : ""),
               cache: "Server sedang tidak terjangkau; menampilkan salinan terakhir.", demo: "Mode demo: isi dari simpanan peramban.", awal: "Isi dari berkas awal situs indikator." }[info.sumber] || "";
-    ket.textContent = s + " · Sumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara.";
+    ket.textContent = (s ? s.replace(/[.;]?$/, ". ") : "") + "Sumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara.";
   }
   /* Gambar dulu dari isi yang sudah ada di perangkat (seketika), lalu cocokkan dengan server.
      siapInd = isi pertama yang bisa dipakai; indBaru = isi server, hanya bila berbeda. */

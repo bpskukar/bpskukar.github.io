@@ -40,7 +40,7 @@ index.html            beranda
 manifest.webmanifest  manifes aplikasi (PWA) — berlaku untuk keempat situs (scope /)
 sw.js                 service worker: pindah halaman cepat, tetap terbaca luring (aturannya di kepala berkas)
 luring.html           halaman saat tidak ada sambungan
-assets/pintar.css     TEMA BERSAMA keempat situs: warna, huruf, bilah, hero, tombol, kaki halaman, gerak
+assets/pintar.css     TEMA BERSAMA keempat situs: warna, huruf, bilah, kepala halaman, papan angka, tombol, kaki halaman, gerak
 assets/pintar.js      BINGKAI BERSAMA: bilah atas, menu tiap situs, bilah bawah HP, kaki halaman, tema gelap, perpindahan halaman
 assets/beranda.css    gaya khas beranda saja
 assets/huruf/         huruf (Plus Jakarta Sans, Inter, Literata, JetBrains Mono; lisensi OFL)
@@ -61,8 +61,11 @@ lain memuatnya lewat alamat akar (`/assets/pintar.js`, `/assets/pintar.css`). Ub
 keempat situs ikut — tidak ada lagi yang perlu disalin.
 
 - Menu antarsitus: `MENU` di `pintar.js`. Menu di dalam tiap situs: `SUB`. Alamat: `TAUTAN`.
-- Warna tiap situs: `--rupa-*` di `pintar.css` (`pintu` biru tua, `angka` oranye, `layanan`
-  biru, `desa` hijau). Warna netral, huruf, dan ukurannya sama untuk semua.
+- Bilah atas, menu halaman, dan kepala halaman satu blok biru tua (`--bingkai`) di keempat
+  situs. Warna situs (`--rupa-*`: `angka` oranye, `layanan` biru, `desa` hijau) hanya untuk
+  garis menu aktif, tombol, tautan, dan ikon; jangan dipakai sebagai latar yang lebar.
+- Papan angka di batas kepala halaman: `.tumpu > .papan > .papan__i` (`__l` nama, `__n`
+  angka, `__k` keterangan). Warna grafik: `--seri-1..3` dan `--urut-1..5`.
 - Sesudah mengubah berkas, naikkan `V` di `sw.js` dan `?v=…` di halaman HTML dengan angka
   yang sama supaya pengunjung langsung mendapat yang baru. Kalau lupa, berkas baru tetap
   sampai dengan sendirinya: pengunjung melihat ajakan "Halaman ini punya versi baru".
