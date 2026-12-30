@@ -23,7 +23,7 @@
    menyimpan berkas semua situs; kalau situs lain masih versi lama, yang tersimpan
    justru berkas lama. Bila terlanjur, naikkan ULANG: semua simpanan diambil baru.
    ========================================================================== */
-var V = "20261231", ULANG = 2;
+var V = "20261231", ULANG = 3;
 var VERSI = "pintar-" + V + "-" + ULANG;
 var LURING = "/luring.html";
 var HALAMAN = [
@@ -128,11 +128,20 @@ function salinanDulu(e) {
     return ada;
   });
 }
+/* Pustaka CDN dipanggil dengan dua cara: <script crossorigin> di katalog dan <script> biasa
+   dari asisten.js. Salinan dari panggilan biasa ("opaque") DITOLAK peramban untuk panggilan
+   crossorigin, sehingga halaman katalog tidak tersambung ke Supabase. Karena itu selalu
+   diambil dengan mode cors: salinannya berlaku untuk keduanya. */
 function pustaka(e) {
+  var u = e.request.url;
   return caches.open(VERSI).then(function (c) {
-    return c.match(e.request).then(function (ada) {
-      if (ada && TETAP.test(e.request.url)) return ada;
-      var baru = fetch(e.request).then(function (r) { if (r && (r.ok || r.type === "opaque")) c.put(e.request, r.clone()); return r; });
+    return c.match(u).then(function (ada) {
+      if (ada && ada.type === "opaque") ada = null;
+      if (ada && TETAP.test(u)) return ada;
+      var baru = fetch(u, { mode: "cors", credentials: "omit" }).then(function (r) {
+        if (r && r.ok) c.put(u, r.clone());
+        return r;
+      }).catch(function () { return fetch(e.request); });
       if (!ada) return baru;
       e.waitUntil(baru.catch(function () {}));
       return ada;
