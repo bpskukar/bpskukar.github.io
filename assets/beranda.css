@@ -156,3 +156,15 @@
   .fakta, .terbit, .tentang .kartu { padding:22px 20px; } .sorot a { padding:16px 14px 14px 20px; } .kotak-sorot h3 { margin-inline:20px; } .sorot__ket { padding-inline:20px; }
   .pasang { grid-template-columns:minmax(0,1fr); padding:24px 22px; gap:16px; }
 }
+
+/* ajakan bermain Kukar 2126 */
+.main3d { position:relative; display:block; border-radius:var(--r-l); overflow:hidden; box-shadow:var(--bayang); color:#fff; text-decoration:none; background:#06142b; margin-top:18px; }
+.main3d img { display:block; width:100%; height:clamp(300px,36vw,430px); object-fit:cover; object-position:50% 58%; transition:transform .5s; }
+.main3d:hover img { transform:scale(1.025); }
+.main3d__isi { position:absolute; inset:0; padding:clamp(20px,3vw,36px); display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; gap:8px; background:linear-gradient(75deg,rgba(4,16,38,.9),rgba(4,16,38,.55) 38%,transparent 66%); }
+.main3d__isi b { font:800 clamp(2rem,4vw,3.1rem)/1 var(--f-disp); letter-spacing:-.02em; }
+.main3d__isi > span:not(.main3d__btn) { max-width:44ch; font-size:15.5px; line-height:1.5; }
+.main3d__btn { margin-top:8px; background:#fff; color:#0F3B6E; font:700 15px/1.25 var(--f-disp); padding:12px 22px; border-radius:999px; }
+.main3d:focus-visible { outline:3px solid var(--rupa); outline-offset:3px; }
+@media (max-width:640px) { .main3d img { height:460px; object-position:52% 50%; } .main3d__isi { background:linear-gradient(0deg,rgba(4,16,38,.94) 22%,rgba(4,16,38,.5) 52%,transparent 74%); } }
+@media (prefers-reduced-motion:reduce) { .main3d img { transition:none; } .main3d:hover img { transform:none; } }
