@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kukar 2126</title>
+<meta name="description" content="Permainan petualangan 3D di Sungai Mahakam: lawan bot pengacau data dan pulihkan arsip statistik Kutai Kartanegara. Bagian dari PINTAR Kukar, BPS Kabupaten Kutai Kartanegara.">
+<meta name="theme-color" content="#06142b">
+<meta property="og:title" content="Kukar 2126">
+<meta property="og:description" content="Permainan petualangan 3D untuk belajar data Kutai Kartanegara.">
+<meta property="og:image" content="https://pintar.datakukar.com/kukar2126/sampul.webp">
+<link rel="icon" href="/assets/ikon/ikon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>html,body{background:#06142b;color:#eef5fd}</style>
+<link rel="stylesheet" href="gaya.css">
+<link rel="preload" href="huruf/chakra-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/postprocessing/RenderPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/postprocessing/OutputPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/postprocessing/Pass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/postprocessing/MaskPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/shaders/CopyShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/shaders/OutputShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
+<link rel="modulepreload" href="js/model.js">
+<link rel="modulepreload" href="js/dunia.js">
+<link rel="modulepreload" href="js/isi.js">
+<link rel="modulepreload" href="js/peta.js">
+<link rel="modulepreload" href="js/suara.js">
+</head>
+<body data-layar="muat">
+<canvas id="kanvas" role="img" aria-label="Pemandangan permainan Kukar 2126"></canvas>
+<div id="kilat" aria-hidden="true"></div>
+
+<div id="muat" class="muat" role="status"><b>Kukar 2126</b><span>Menyiapkan Sungai Mahakam</span><i></i></div>
+
+<section tabindex="-1" id="judul" class="layar judul" hidden aria-labelledby="hJudul">
+  <h1 id="hJudul" class="sr">Kukar 2126</h1>
+  <div class="judul__isi">
+    <p>Virus GALAT mengacak arsip data Kutai Kartanegara. Satu per satu kecamatan gelap. Susuri Mahakam, kalahkan bot-botnya, dan pulihkan arsip tahun 2026.</p>
+    <p class="judul__k">Bab 1. Ceritanya rekaan, angkanya data resmi BPS.</p>
+    <div class="baris"><button class="tb tb--utama" id="bMulai">Mulai</button><button class="tb" id="bCara">Cara main</button><a class="tb tb--a" id="aPintar" href="https://pintar.datakukar.com/" hidden>Kembali ke PINTAR Kukar</a></div>
+  </div>
+</section>
+
+<section tabindex="-1" id="pilih" class="layar pilih" hidden aria-labelledby="hPilih">
+  <h2 id="hPilih" class="pilih__h">Siapkan perjalananmu</h2>
+  <div class="pilih__panel">
+    <fieldset><legend>Tokoh</legend><div class="opsi" id="oTokoh"></div><p class="ket" id="ketTokoh" aria-live="polite"></p></fieldset>
+    <fieldset><legend>Kendaraan</legend><div class="opsi" id="oKend"></div><p class="ket" id="ketKend" aria-live="polite"></p></fieldset>
+    <div class="baris baris--pilih"><label class="saklar"><input type="checkbox" id="cSantai"><span>Mode santai</span></label><button class="tb tb--utama" id="bBerangkat">Berangkat</button></div>
+  </div>
+  <div class="gudang" id="gudang" aria-label="Senjata yang dibawa"></div>
+</section>
+
+<div id="hud" class="hud" hidden>
+  <div class="hud__atas">
+    <div class="perisai"><span class="potret" id="hudP" aria-hidden="true"></span><span class="perisai__l" id="hudN">Perisai</span><div class="perisai__b" id="hpB" role="meter" aria-label="Perisai" aria-valuemin="0" aria-valuemax="100"><i id="hpI"></i></div></div>
+    <div class="alur" aria-hidden="true"><i id="alI"></i><b id="alB"></b></div>
+    <div class="hud__kanan"><span class="arsip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l6 7-6 11L4 8z" fill="currentColor"/></svg><b id="nArsip">0</b><span class="sr"> arsip</span></span>
+      <button class="ik" id="bSuara" aria-label="Matikan suara" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="su" d="M16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/><path class="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="ik" id="bJeda" aria-label="Jeda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  </div>
+  <div class="tengah"><div id="bosB" class="bosb" hidden><span>GALAT</span><div id="bosF" class="bosb__f"></div><div class="bosb__b"><i id="bosI"></i></div></div>
+  <div id="soal" class="soal" hidden role="status"><p id="soalT"></p><div class="soal__j"><span id="soalKi"></span><span id="soalKa"></span></div></div>
+  <div id="kabar" class="kabar" role="status" aria-live="polite"></div></div>
+  <div id="spanduk" class="spanduk" hidden><b id="spJ"></b><span id="spS"></span></div>
+  <div class="hud__bawah"><div class="tas" id="tas" role="group" aria-label="Senjata"></div><button class="kuasa" id="bKuasa"><span id="kuasaN"></span></button></div>
+</div>
+
+<section tabindex="-1" id="kartu" class="layar tutup" hidden aria-labelledby="hKartu"><div class="lembar lembar--kartu">
+  <div class="kartu__peta" id="kPeta"></div>
+  <div class="kartu__isi"><p class="kartu__s" id="kSt"></p><h2 id="hKartu"></h2><p class="kartu__n" id="kN"></p><p id="kK"></p><p id="kI"></p><p class="sumber" id="kSu"></p><button class="tb tb--utama" id="bLanjut">Lanjut</button></div></div></section>
+
+<section tabindex="-1" id="jeda" class="layar tutup" hidden aria-labelledby="hJeda"><div class="lembar"><h2 id="hJeda">Dijeda</h2><div class="baris"><button class="tb tb--utama" id="bTerus">Lanjutkan</button><button class="tb" id="bCara2">Cara main</button><button class="tb" id="bKeluar">Ke halaman awal</button></div><button class="tb tb--kecil" id="bMutu">Mutu gambar: otomatis</button></div></section>
+
+<section tabindex="-1" id="cara" class="layar tutup" hidden aria-labelledby="hCara"><div class="lembar lembar--cara"><h2 id="hCara">Cara main</h2>
+  <dl class="cara"><div><dt>Mengemudi</dt><dd>Komputer: gerakkan mouse, atau tombol panah / WASD. HP: geser jari di layar.</dd></div><div><dt>Menembak</dt><dd>Otomatis. Tugasmu memilih senjata yang lambangnya sama dengan lambang di atas bot.</dd></div><div><dt>Ganti senjata</dt><dd>Tombol 1 sampai 4, atau sentuh lambangnya di bawah layar.</dd></div><div><dt>Kemampuan tokoh</dt><dd>Tombol spasi, atau tombol bulat di kanan bawah.</dd></div><div><dt>Gerbang data</dt><dd>Baca pertanyaannya, lalu arahkan kendaraan ke gerbang dengan jawaban yang benar.</dd></div></dl>
+  <div class="cara__s" id="caraS"></div><button class="tb tb--utama" id="bTutupCara">Mengerti</button></div></section>
+
+<section tabindex="-1" id="kalah" class="layar tutup" hidden aria-labelledby="hKalah"><div class="lembar"><h2 id="hKalah">Perisaimu habis</h2><p id="kalahT"></p><div class="baris"><button class="tb tb--utama" id="bUlang">Ulangi tahap ini</button><button class="tb" id="bKeluar2">Ke halaman awal</button></div></div></section>
+
+<section tabindex="-1" id="tamat" class="layar tutup" hidden aria-labelledby="hTamat"><div class="lembar lembar--kartu"><div class="kartu__peta" id="tPeta"></div><div class="kartu__isi"><h2 id="hTamat">Tiga kecamatan menyala lagi</h2><p id="tamatT">GALAT tumbang dan Lembuswana, penjaga Mahakam, terbangun. Mulai sekarang ia bisa kamu tunggangi.</p><dl class="hasil" id="hasil"></dl><h3>Yang dipakai untuk melawan GALAT</h3><ul class="ajar" id="ajar"></ul><div class="baris"><button class="tb tb--utama" id="bLagi">Main lagi dengan Lembuswana</button><button class="tb" id="bKeluar3">Ke halaman awal</button></div></div></div></section>
+
+<section id="gagal" class="layar tutup" hidden><div class="lembar"><h2>Perangkat ini belum bisa menampilkan 3D</h2><p>Permainan ini memerlukan WebGL 2. Coba buka lewat Chrome, Edge, atau Safari versi terbaru.</p></div></section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
