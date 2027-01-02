@@ -23,11 +23,11 @@
    menyimpan berkas semua situs; kalau situs lain masih versi lama, yang tersimpan
    justru berkas lama. Bila terlanjur, naikkan ULANG: semua simpanan diambil baru.
    ========================================================================== */
-var V = "20261231e", ULANG = 1;
+var V = "20261231e", ULANG = 2;
 var VERSI = "pintar-" + V + "-" + ULANG;
 var LURING = "/luring.html";
 var HALAMAN = [
-  "/", LURING,
+  "/", LURING, "/virtual-office/",
   "/indikator-strategis-bpskukar/",
   "/katalog-data-bpskukar/", "/katalog-data-bpskukar/konsultasi.html", "/katalog-data-bpskukar/sahabat.html", "/katalog-data-bpskukar/glosarium.html",
   "/desa-cantik-bpskukar/", "/desa-cantik-bpskukar/kelas.html"
