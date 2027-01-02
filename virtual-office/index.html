@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Office BPS Kukar · PINTAR Kukar</title>
+<meta name="description" content="Datang ke kantor BPS Kabupaten Kutai Kartanegara dari layar Anda. Tanya petugas PST lewat suara atau tulisan, lalu keliling Kota Tenggarong dalam bentuk 3D.">
+<meta name="theme-color" content="#0F3B6E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Virtual Office BPS Kukar">
+<meta property="og:description" content="Tanya petugas PST lewat suara atau tulisan, lalu keliling Kota Tenggarong dalam bentuk 3D.">
+<meta property="og:url" content="https://pintar.datakukar.com/virtual-office/">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="https://pintar.datakukar.com/virtual-office/sampul.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/ikon/ikon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/ikon/apple-touch-icon.png">
+<script src="/assets/pintar.js?v=20270102f" data-situs="kantor"></script>
+<link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pintar.css?v=20270102f">
+<link rel="stylesheet" href="/assets/beranda.css?v=20261231f">
+<style>
+.hero:not(.hero--tumpu)::after{display:none}
+.hero__dua{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 48px}
+.vo-foto{display:block;width:100%;height:auto;border-radius:var(--r-l);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.06}
+.hero p.siaga{display:flex;gap:10px;align-items:baseline;margin:22px 0 0;color:#fff;font-weight:600;font-size:15px}
+.siaga i{flex:none;width:10px;height:10px;border-radius:50%;background:#9FB4CF}.siaga.ada i{background:#4ADE80}
+.hero .btn{min-height:48px;padding-inline:24px;font-size:15px}
+.cara{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;counter-reset:l}
+.cara li{counter-increment:l;border-top:2px solid var(--rupa);padding-top:16px}
+.cara li::before{content:counter(l);display:block;font:800 1.5rem/1 var(--f-disp);color:var(--rupa-teks);margin-bottom:10px}
+.cara b{display:block;font:700 16.5px/1.35 var(--f-disp);margin-bottom:4px}.cara span{color:var(--ink-2);font-size:15px;line-height:1.55}
+.vo-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.vo-main .main3d{margin:0}.vo-main .main3d__isi b{font-size:clamp(1.5rem,2.6vw,2.1rem)}.vo-main .main3d__isi{background:linear-gradient(0deg,rgba(4,16,38,.95) 18%,rgba(4,16,38,.5) 52%,transparent 78%)}
+.vo-main .main3d img{height:clamp(340px,32vw,400px)}
+.tanya{margin:20px 0 0;padding:0}.tanya dt{font:700 16px/1.4 var(--f-disp);margin-top:18px}.tanya dd{margin:4px 0 0;color:var(--ink-2);max-width:74ch;font-size:15px;line-height:1.6}.tanya a{color:var(--link)}
+@media (max-width:980px){.hero__dua{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.cara{grid-template-columns:minmax(0,1fr);gap:22px}.vo-main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="hero"><div class="hero__in"><div class="hero__dua">
+  <div>
+    <h1>Virtual Office BPS Kukar</h1>
+    <p class="lede">Datang ke kantor BPS Kutai Kartanegara dari layar Anda. Duduk di loket Pelayanan Statistik Terpadu, lalu tanya petugas lewat suara atau tulisan. Gratis dan tanpa akun.</p>
+    <p class="siaga" id="siaga" role="status"><i></i><span>Memeriksa loket PST…</span></p>
+    <div class="hero__aksi"><a class="btn" href="/virtual-office/masuk/">Masuk sebagai tamu</a><a class="btn btn--garis" href="/katalog-data-bpskukar/konsultasi.html">Jadwalkan lewat Zoom</a></div>
+  </div>
+  <img class="vo-foto" src="loket.jpg" alt="Loket PST di kantor BPS Kukar versi 3D: seorang tamu duduk di depan petugas" width="1000" height="655">
+</div></div></section>
+
+<section class="blok"><div class="wrap">
+  <h2>Cara bertanya di loket</h2>
+  <ol class="cara">
+    <li><b>Masuk sebagai tamu</b><span>Isi nama panggilan. Hanya petugas yang melihatnya.</span></li>
+    <li><b>Duduk di loket PST</b><span>Anda langsung berada di ruang layanan. Dekati loket, lalu pilih bertanya.</span></li>
+    <li><b>Bicara atau tulis</b><span>Nyalakan mikrofon, atau ketik pertanyaan Anda. Keduanya bisa dipakai bersamaan.</span></li>
+  </ol>
+</div></section>
+
+<section class="blok"><div class="wrap">
+  <h2>Permainan di Virtual Office</h2>
+  <div class="vo-main">
+    <a class="main3d" href="/virtual-office/masuk/">
+      <img src="kota.jpg" alt="Pengendara motor melintas di depan kantor BPS Kukar di Jalan Danau Aji" width="1000" height="625" loading="lazy">
+      <span class="main3d__isi"><b>Keliling Tenggarong</b><span>Kota Tenggarong seukuran aslinya. Jalan kaki, naik motor, mobil, atau perahu, kerjakan misi, dan kumpulkan spanduk angka.</span><span class="main3d__btn">Keliling kota</span></span>
+    </a>
+    <a class="main3d" href="/kukar2126/">
+      <img src="/kukar2126/sampul.webp" alt="Cuplikan permainan: perahu ces melaju di Sungai Mahakam saat senja" width="1280" height="608" loading="lazy">
+      <span class="main3d__isi"><b>Kukar 2126</b><span>Susuri Mahakam, lawan bot pengacau data, dan pulihkan arsip statistik Kutai Kartanegara. Sekitar 4 menit.</span><span class="main3d__btn">Main sekarang</span></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="blok blok--akhir"><div class="wrap">
+  <h2>Yang sering ditanyakan</h2>
+  <dl class="tanya">
+    <dt>Kapan petugas ada di loket?</dt>
+    <dd>Jam layanan PST hari kerja pukul 09.00 sampai 15.30 WITA. Kalau loket sedang kosong, titip pertanyaan lewat <a href="/katalog-data-bpskukar/#tanya">Tanya PST</a> atau <a href="/katalog-data-bpskukar/konsultasi.html">jadwalkan konsultasi Zoom</a>.</dd>
+    <dt>Apakah percakapannya direkam?</dt>
+    <dd>Tidak. Suara dan tulisan langsung ke petugas dan tidak disimpan. Mikrofon baru menyala setelah Anda mengizinkannya.</dd>
+    <dt>Perlu perangkat apa?</dt>
+    <dd>Laptop atau HP dengan Chrome, Edge, atau Safari terbaru. Di HP, posisikan layar mendatar.</dd>
+  </dl>
+</div></section>
+
+<footer class="kaki"></footer>
+<script src="/katalog-data-bpskukar/assets/config.js?v=20261231e"></script>
+<script src="sambung.js?v=20270102f"></script>
+<script>
+/* hanya melihat apakah ada petugas di loket; pengunjung halaman ini tidak tercatat hadir */
+(function () {
+  var V = window.VO, e = document.getElementById("siaga"), t = e.querySelector("span");
+  function tulis(s, ada) { t.textContent = s; e.classList.toggle("ada", !!ada); }
+  V.versi().then(function (v) { return Promise.all([V.muat(V.PINTU + "assets/js/config.js?v=" + v), V.muat(V.PINTU + "assets/js/game/kota-daring.js?v=" + v)]); }).then(function () {
+    var d = window.PINTU_KOTA.Daring({ tamu: true, lihat: true, host: { kotaPeriksa: V.periksa }, nama: function () { return ""; }, rupa: function () { return 0; } });
+    if (!d.buka) return tulis("Peramban ini belum mendukung Virtual Office. Coba Chrome, Edge, atau Safari terbaru.");
+    var segar = function () { var n = d.petugas().length; tulis(d.status !== "nyala" ? "Memeriksa loket PST…" : n ? (n > 1 ? n + " petugas siaga" : "Petugas siaga") + " di loket sekarang." : "Loket PST sedang kosong.", n); };
+    ["orang", "pergi", "status"].forEach(function (k) { d.pada(k, segar); }); d.buka(); window.addEventListener("pagehide", function () { d.tutup(); });
+  }).catch(function () { tulis("Status loket belum bisa dibaca."); });
+})();
+</script>
+</body>
+</html>
