@@ -48,6 +48,7 @@ assets/beranda.css    gaya khas beranda saja
 assets/huruf/         huruf (Plus Jakarta Sans, Inter, Literata, JetBrains Mono; lisensi OFL)
 assets/ikon/          ikon aplikasi (192, 512, maskable, apple-touch-icon)
 assets/og-pintar.png  gambar pratinjau WhatsApp
+virtual-office/       menu Virtual Office: keterangan dan status loket; masuk/ = pintu masuk tamu (permainannya dari repositori pintu-kukar, assets/js/game)
 kukar2126/            permainan 3D Kukar 2126 (Three.js 0.180.0 dari jsDelivr). Soal, kartu data, dan angka papan: `js/isi.js`
 README.md
 ```

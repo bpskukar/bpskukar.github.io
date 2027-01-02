@@ -182,13 +182,14 @@ h1, h2, h3, h4 { font-family:var(--f-disp); letter-spacing:-.018em; line-height:
   .psub__kanan { padding-right:var(--tepi); }
   .psub__kanan .psub__nama { display:none; }
   .ptab { position:fixed; inset:auto 0 0 0; z-index:190; height:var(--bawah); padding-bottom:env(safe-area-inset-bottom, 0px); background:var(--panel); border-top:1px solid var(--line);
-    display:grid; grid-template-columns:repeat(4,1fr); font:600 11.5px/1.1 var(--f-disp); }
+    display:grid; grid-template-columns:repeat(5,1fr); font:600 11px/1.1 var(--f-disp); text-align:center; }
   .ptab a { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; color:var(--ink-3); text-decoration:none; -webkit-tap-highlight-color:transparent; }
   .ptab a:active { background:var(--sunk); }
   .ptab a[aria-current] { color:var(--rupa-teks); }
   .ptab .pgaris { top:-1px; bottom:auto; left:calc(50% - 22px); right:auto; width:44px; height:3px; border-radius:0 0 4px 4px; background:var(--rupa-2); }
 }
 @media (max-width:1080px) and (min-width:861px) { .pintar__menu a { padding:0 11px; } .pintar__merek { margin-right:12px; } .psub__gulir a { padding-inline:10px; } }
+@media (max-width:960px) and (min-width:861px) { .pintar__menu a { padding:0 7px; font-size:13.5px; } .pintar__merek { margin-right:6px; } .pintar__alat span { display:none; } }
 
 /* ----------------------------------------- 6 kepala halaman & papan angka */
 /* Lanjutan bilah atas: warna sama, tanpa garis pemisah, jadi pindah menu tidak
