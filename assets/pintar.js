@@ -10,7 +10,7 @@
      <script src="/assets/pintar.js?v=…" data-situs="katalog"></script>
      <link rel="stylesheet" href="/assets/pintar.css?v=…">
    Nilai data-situs: pintu | indikator | katalog | glosarium | konsultasi | sahabat |
-                     pegawai | descan | kelas
+                     pegawai | kantor | descan | kelas
    Kaki halaman: <footer class="kaki"></footer> — kolomnya diisi di sini; catatan khas
    halaman boleh ditulis di dalamnya sebagai <div class="wrap kaki__catatan">.
 
@@ -46,6 +46,7 @@
     konsultasi: "/katalog-data-bpskukar/konsultasi.html",
     sahabat:    "/katalog-data-bpskukar/sahabat.html",
     pegawai:    "/katalog-data-bpskukar/admin.html",
+    kantor:     "/virtual-office/",
     descan:     "/desa-cantik-bpskukar/",
     kelas:      "/desa-cantik-bpskukar/kelas.html"
   };
@@ -57,6 +58,7 @@
     pintu:     '<path d="M5 20V11a7 7 0 0 1 14 0v9"/><path d="M10 20v-6a2 2 0 0 1 4 0v6"/><path d="M3 20h18"/>',
     indikator: '<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/>',
     katalog:   '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    kantor:    '<path d="M5 21V4h9v17"/><path d="M14 9h5v12M2.500 21h19"/><path d="M8.500 8h2M8.500 12h2M8.500 16h2"/>',
     descan:    '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/>',
     bulan:     '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
     surya:     '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -68,6 +70,7 @@
     ["pintu",     "Beranda",                        "Beranda"],
     ["indikator", "Indikator Strategis",            "Indikator"],
     ["katalog",   "Katalog Data &amp; Layanan PST", "Katalog"],
+    ["kantor",    "Virtual Office",                 "Virtual Office"],
     ["descan",    "Desa Cantik",                    "Desa Cantik"]
   ];
   /* Lapis 2 — menu di dalam situs. "#…" = bagian di halaman utama situs itu;
@@ -217,7 +220,7 @@
         "<p>Pusat Informasi &amp; Layanan Statistik Terpadu BPS Kabupaten Kutai Kartanegara.</p>" +
         /* logo resmi muncul sendiri begitu berkasnya diunggah kantor (lihat PANDUAN-PASANG.md di katalog) */
         '<img class="kaki__logo" src="' + TAUTAN.katalog + 'assets/logo-bps.png" alt="Badan Pusat Statistik" loading="lazy" onerror="this.remove()"></div>' +
-      daftar("Situs", [[TAUTAN.pintu, "Beranda"], [TAUTAN.indikator, "Indikator Strategis"], [TAUTAN.katalog, "Katalog Data &amp; Layanan PST"], [TAUTAN.descan, "Desa Cantik"]]) +
+      daftar("Situs", [[TAUTAN.pintu, "Beranda"], [TAUTAN.indikator, "Indikator Strategis"], [TAUTAN.katalog, "Katalog Data &amp; Layanan PST"], [TAUTAN.kantor, "Virtual Office"], [TAUTAN.descan, "Desa Cantik"]]) +
       daftar("Layanan", [[TAUTAN.konsultasi, "Konsultasi daring"], [TAUTAN.sahabat, "Cek status tiket"], [TAUTAN.glosarium, "Glosarium"], [TAUTAN.kelas, "Kelas Statistik Desa"], [TAUTAN.pegawai, "Ruang pegawai"]]) +
       daftar("Hubungi", [["", e(K.ALAMAT || "Jl. Danau Aji No. 98, Melayu, Tenggarong 75512")], ["tel:+62" + telp.replace(/\D/g, "").replace(/^0/, ""), e(telp)], ["mailto:" + surel, e(surel)], ["", e(K.JAM_LAYANAN || "Hari kerja 09.00 – 15.30 WITA")], ["https://kukarkab.bps.go.id", "kukarkab.bps.go.id"]]) +
       "</div>" +
@@ -235,11 +238,11 @@
 
   /* --------------------------------------------- perpindahan halaman */
   /* 1) Arah gerak mengikuti urutan menu. */
-  var URUT = ["pintu", "indikator", "katalog", "descan"];
+  var URUT = ["pintu", "indikator", "katalog", "kantor", "descan"];
   function situsDari(alamat) {
     var p; try { var u = new URL(alamat, location.href); if (u.origin !== location.origin) return ""; p = u.pathname; } catch (e) { return ""; }
     if (p === "/" || p === "/index.html") return "pintu";
-    return ["indikator", "katalog", "descan"].filter(function (k) { return p.indexOf(TAUTAN[k]) === 0; })[0] || "";
+    return ["indikator", "katalog", "kantor", "descan"].filter(function (k) { return p.indexOf(TAUTAN[k]) === 0; })[0] || "";
   }
   function siapkanGerak(vt, dari, ke) {
     var a = URUT.indexOf(dari), b = URUT.indexOf(ke);
